@@ -1,0 +1,233 @@
+{
+  "main": {
+    "id": "adf24ef90b557d35",
+    "type": "split",
+    "children": [
+      {
+        "id": "8ca8b58893793c1e",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "08ca3e59409ebb41",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "01-Ghazals/1.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "1"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "d8e353380977e6eb",
+    "type": "split",
+    "children": [
+      {
+        "id": "40043c1da68a7568",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "7fc70db714d3da60",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "e05cfdf403b14cd8",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "db7de1d627eb4f2a",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "5b57a39fc41e6075",
+    "type": "split",
+    "children": [
+      {
+        "id": "c5683041b1a269d9",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "738286992bd373c1",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks"
+            }
+          },
+          {
+            "id": "eda389c36a71082d",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links"
+            }
+          },
+          {
+            "id": "7a824dcb2cc7d821",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "56f2c5ab246a3c16",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "411f9eabe72b983b",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false
+    }
+  },
+  "active": "08ca3e59409ebb41",
+  "lastOpenFiles": [
+    "README.md",
+    "resources/images/Hafez.png",
+    "resources/images",
+    "resources",
+    "04-Symbols/تیر.md",
+    "04-Symbols/رباط.md",
+    "04-Symbols/بال و پر.md",
+    "02-Characters/سلطان.md",
+    "05-Lexicon/سرخوشی.md",
+    "05-Lexicon/طرفه.md",
+    "05-Lexicon/رباط.md",
+    "05-Lexicon/رحیل.md",
+    "05-Lexicon/منطق الطیر.md",
+    "05-Lexicon/زجاجی.md",
+    "05-Lexicon/آصفی.md",
+    "02-Characters/پاسبان.md",
+    "01-Ghazals/25.md",
+    "last_ghazal.txt.tmp",
+    "01-Ghazals/23.md",
+    "last_ghazal.txt.tmp.SKL2G0",
+    "05-Lexicon/صومعه.md",
+    "05-Lexicon/دیر مغان.md",
+    "05-Lexicon/فغان.md",
+    "05-Lexicon/پرده.md",
+    "05-Lexicon/اهل دل.md",
+    "05-Lexicon/دنیی.md",
+    "05-Lexicon/غوغا.md",
+    "01-Ghazals/22.md",
+    "AGENTS.md",
+    "Untitled.base",
+    "last_ghazal.vdojry1_",
+    "05-Lexicon/شکر افشان.md",
+    "Untitled 1.canvas",
+    "Untitled.canvas",
+    "Untitled 5.canvas",
+    "Untitled 4.canvas",
+    "Untitled 3.canvas",
+    "Untitled 2.canvas",
+    "last_ghazal.txt",
+    "06-Style/پند و خطاب",
+    "06-Style/موسیقی نهان",
+    "06-Style/تکرار و ردیف"
+  ]
+}

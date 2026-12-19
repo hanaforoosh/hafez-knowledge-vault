@@ -1,0 +1,27 @@
+{
+  "ghazal": "279",
+  "path": "01-Ghazals/279.md",
+  "related": [
+    "173",
+    "51",
+    "38",
+    "169",
+    "416"
+  ],
+  "broken": [
+    "05-Lexicon/زوال",
+    "05-Lexicon/زلال",
+    "05-Lexicon/فیض",
+    "05-Lexicon/قند مصری",
+    "05-Lexicon/خیال",
+    "03-Themes/شیراز",
+    "05-Lexicon/زوال",
+    "05-Lexicon/زلال",
+    "05-Lexicon/فیض",
+    "05-Lexicon/قند مصری",
+    "05-Lexicon/خیال"
+  ],
+  "nested": false,
+  "multiline": false,
+  "links": 55
+}
