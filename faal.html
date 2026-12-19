@@ -115,8 +115,9 @@ async function share(){
 // Keep the browser's line breaks and grid positions, not the visible scroll area.
 async function poemCanvas(){
  const card=$('verses').parentElement.getBoundingClientRect(),w=card.width,h=$('verses').getBoundingClientRect().bottom-card.top+42;
- const W=$('night').clientWidth,top=parseFloat(getComputedStyle($('verses').parentElement).marginTop);
- const garden=$('garden').cloneNode(true),gh=Math.max($('garden').getBoundingClientRect().height,W*300/1400),H=top+h+gh;
+ const top=parseFloat(getComputedStyle($('verses').parentElement).marginTop),W=w+2*top,H=h+2*top;
+ // The garden sits behind the paper and adds no height to the export.
+ const garden=$('garden').cloneNode(true),gh=$('garden').getBoundingClientRect().height;
  const canvas=document.createElement('canvas'),scale=Math.min(5,3000/W,15000/H,Math.sqrt(15500000/(W*H)));
  canvas.width=Math.ceil(W*scale);canvas.height=Math.ceil(H*scale);
  const c=canvas.getContext('2d');c.scale(canvas.width/W,canvas.height/H);
