@@ -11,7 +11,11 @@
 #home{height:100svh;min-height:510px;position:relative}h1{font:400 clamp(36px,6svh,59px)/2.5 var(--ink);position:absolute;bottom:calc(50% + min(15svh,132px));width:100%;margin:0;color:#ffe1a3}
 button{cursor:pointer;color:inherit;background:#103d43;border:1px solid #c79d62;border-radius:36px;font:inherit;padding:6px 24px;transition:.35s}button:hover{background:#20605e;box-shadow:0 0 30px #ffc37338}button:focus-visible{outline:3px solid white;outline-offset:5px}button:disabled{cursor:wait;opacity:.6}
 #draw{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(110px,20svh,170px);aspect-ratio:1;border-radius:50%;padding:0;font:400 clamp(32px,6svh,50px)/1 var(--ink);background:radial-gradient(circle at 45% 30%,#22726e,#09444b 73%);box-shadow:0 0 0 5px #072c36,0 0 0 6px #c49858,0 0 72px #e3ad5345}
-#draw:hover{transform:translate(-50%,-50%) scale(1.06)}#lace{position:absolute;width:151%;left:-25.5%;top:-25.5%;animation:spin 96s linear infinite;pointer-events:none}#draw span{display:block;transform:translateY(-.19em)}@keyframes spin{to{transform:rotate(360deg)}}
+#draw{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+#draw span{pointer-events:none}
+#draw:hover{transform:translate(-50%,-50%) scale(1.06)}
+#draw:active,#draw.pressed,#draw:disabled{background:radial-gradient(circle at 45% 30%,#fff0b8,#e5b55f 73%,#bc8438);color:#073439;opacity:1;transition:none;transform:translate(-50%,-50%);box-shadow:0 0 0 5px #072c36,0 0 0 6px #ffda89,0 0 54px #efb74988}
+#lace{position:absolute;width:151%;left:-25.5%;top:-25.5%;animation:spin 96s linear infinite;pointer-events:none}#draw span{display:block;transform:translateY(-.19em)}@keyframes spin{to{transform:rotate(360deg)}}
 #hint{position:absolute;top:calc(50% + clamp(90px,16svh,143px));margin:0;width:100%;color:#f2dcaf;font:18px/2 'Noto Naskh Arabic',serif}
 article{margin:clamp(12px,4vw,48px) auto 100px;width:min(94%,910px);padding:28px 12px 42px;background:linear-gradient(115deg,#fff8e7,#f7ebd1);color:#13383b;box-shadow:0 15px 70px #02121ab3;outline:1px solid #b89354;outline-offset:-8px;border-radius:5px}
 h2{color:#956333;font:400 22px/2 'Noto Naskh Arabic',serif;outline:none}h2:before,h2:after{content:' ✧ ';color:#b79356}
@@ -224,6 +228,9 @@ async function draw(preferred){
  finally{buttons.forEach(b=>b.disabled=false)}
 }
 $('files').onchange=e=>{selected=new Map([...e.target.files].filter(f=>valid(f.name)&&f.webkitRelativePath.split('/').length===2).map(f=>[f.name,f]));draw(Number(new URL(location.href).searchParams.get('ghazal'))||undefined)};
+const drawButton=$('draw');
+drawButton.addEventListener('pointerdown',e=>{if(e.isPrimary && e.button===0) drawButton.classList.add('pressed')});
+for(const type of ['pointerup','pointercancel','pointerleave','lostpointercapture']) drawButton.addEventListener(type,()=>drawButton.classList.remove('pressed'));
 $('draw').onclick=$('again').onclick=()=>draw();$('share').onclick=share;$('back').onclick=()=>{const url=new URL(location.href);url.searchParams.delete('ghazal');history.replaceState(null,'',url);document.title='فال حافظ';$('error').textContent='';$('reading').hidden=true;$('home').hidden=false;$('hint').textContent='نیت کن و دل به حافظ بسپار';scrollTo(0,0);$('draw').focus()};
 const requested=Number(new URL(location.href).searchParams.get('ghazal'));if(Number.isInteger(requested)&&requested>0)draw(requested);
 </script></html>
