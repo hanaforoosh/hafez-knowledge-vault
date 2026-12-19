@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>فال حافظ</title>
+<style>
+@font-face{font-family:Divan;src:local('IranNastaliq'),local('Noto Nastaliq Urdu'),url(https://fonts.gstatic.com/s/notonastaliqurdu/v23/LhWNMUPbN-oZdNFcBy1-DJYsEoTq5pudQ9L940pGPkB3Qt_-DK0.ttf);font-display:swap}
+*{box-sizing:border-box}body{margin:0;text-align:center;background:#071d29;color:#ffedc8;font:16px/2 Tahoma,sans-serif;--ink:Divan,'Noto Naskh Arabic',serif;--gold:#ebc583}
+#night{position:fixed;inset:0;overflow:hidden;z-index:-1;background:radial-gradient(ellipse at 50% 105%,#488981,transparent 62%),linear-gradient(#051326,#0a3542 75%,#164640)}
+#night i{position:absolute;background:#ffe1a3;border-radius:50%;box-shadow:0 0 6px #ffce84;animation:star 4s infinite alternate}
+@keyframes star{from{opacity:.12}to{opacity:.94}}
+#garden{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:29svh;min-width:100%;width:auto}
+#home{height:100svh;min-height:510px;position:relative}h1{font:400 clamp(36px,6svh,59px)/2.5 var(--ink);position:absolute;bottom:calc(50% + min(15svh,132px));width:100%;margin:0;color:#ffe1a3}
+button{cursor:pointer;color:inherit;background:#103d43;border:1px solid #c79d62;border-radius:36px;font:inherit;padding:6px 24px;transition:.35s}button:hover{background:#20605e;box-shadow:0 0 30px #ffc37338}button:focus-visible{outline:3px solid white;outline-offset:5px}button:disabled{cursor:wait;opacity:.6}
+#draw{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(110px,20svh,170px);aspect-ratio:1;border-radius:50%;padding:0;font:400 clamp(32px,6svh,50px)/1 var(--ink);background:radial-gradient(circle at 45% 30%,#22726e,#09444b 73%);box-shadow:0 0 0 5px #072c36,0 0 0 6px #c49858,0 0 72px #e3ad5345}
+#draw:hover{transform:translate(-50%,-50%) scale(1.06)}#lace{position:absolute;width:151%;left:-25.5%;top:-25.5%;animation:spin 96s linear infinite;pointer-events:none}#draw span{display:block;transform:translateY(-.19em)}@keyframes spin{to{transform:rotate(360deg)}}
+#hint{position:absolute;top:calc(50% + clamp(90px,16svh,143px));margin:0;width:100%;color:#f2dcaf;font:18px/2 'Noto Naskh Arabic',serif}
+article{margin:clamp(12px,4vw,48px) auto 100px;width:min(94%,910px);padding:28px 12px 42px;background:linear-gradient(115deg,#fff8e7,#f7ebd1);color:#13383b;box-shadow:0 15px 70px #02121ab3;outline:1px solid #b89354;outline-offset:-8px;border-radius:5px}
+h2{color:#956333;font:400 22px/2 'Noto Naskh Arabic',serif;outline:none}h2:before,h2:after{content:' ✧ ';color:#b79356}
+#verses p{font:400 clamp(20px,2.55vw,26px)/2.6 var(--ink);margin:0 auto 1em;display:grid;grid-template-columns:1fr 1fr;gap:3%;align-items:center;text-wrap:balance;animation:open .65s both}#verses span{overflow-wrap:anywhere}#verses{padding:0 1%}footer{position:fixed;bottom:0;left:0;right:0;background:#061f2bf5;padding:10px;display:flex;justify-content:center;gap:10px}footer button:last-child{background:transparent;border-color:transparent}#error{position:fixed;top:1em;left:50%;transform:translateX(-50%);background:#4f2930;border-radius:12px;width:min(90%,480px);z-index:3}#error:not(:empty){padding:12px}
+@keyframes open{from{opacity:0;transform:translateY(14px)}}@media(max-width:790px){#verses p{grid-template-columns:1fr;gap:0;font-size:clamp(18px,5vw,23px)}#verses p:not(:last-child):after{content:'◆';font:9px/1 serif;color:#bd965c;margin-top:2em}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}[hidden]{display:none!important}
+#toggle{color:#ffedc8;min-width:118px}#toggle:after{content:'⌄';margin-right:12px;display:inline-block}#toggle[aria-expanded=true]:after{transform:rotate(180deg)}
+#notes{max-width:700px;margin:24px auto 0;padding:0 4%;text-align:right;font:19px/2.05 'Vazirmatn','Noto Naskh Arabic',Tahoma,serif;overflow-wrap:anywhere}
+#notes h3,#notes h4{color:#89562d;margin:1.4em 0 .4em}#notes h3{text-align:center;border-top:1px solid #d9be89;padding-top:.8em}#notes p,#notes ul{margin:.55em 0}#notes ul{padding-right:1.25em}#notes li::marker{color:#a16c37}#notes blockquote{margin:1em 0;text-align:center;color:#135852;font:20px/2.6 var(--ink)}#notes a{color:#126360}#error button{display:block;margin:.5em auto}
+</style>
+<div id="night" aria-hidden="true"><svg id="garden" viewBox="0 0 1400 300" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="light" x2="0" y2="1"><stop stop-color="#ffd492"/><stop offset="1" stop-color="#db8462" stop-opacity="0"/></linearGradient>
+<g id="tree"><path d="M0 0Q-46 -24 -14 -155Q0 -205 -7 -244Q17 -218 21 -127Q46 -12 0 0"/><path d="M0 0Q5 -131 -3 -205" stroke="#327068" fill="none"/></g>
+<g id="grove"><use href="#tree" x="220" y="298"/><use href="#tree" transform="translate(283 300) scale(.78)"/><use href="#tree" transform="translate(460 296) scale(.68)"/><use href="#tree" transform="translate(516 306) scale(.98)"/><use href="#tree" transform="translate(370 300) scale(1.25)"/></g>
+<g id="pillar" fill="#122f36" stroke="#c59d65"><path d="M-6 137H6L4 154V253H8V260H-8V253H-4V154Z"/></g></defs>
+<path fill="#164446" d="M0 0Q340 92 610 255Q870 203 1400 0V300H0"/><path fill="#0c343d" d="M0 140Q240 34 700 293Q1180 77 1400 160V300H0"/>
+<g fill="#07282e"><use href="#grove"/><use href="#grove" transform="translate(1400) scale(-1 1)"/></g>
+<g transform="translate(700)" stroke="#dfb778" fill="#0a3139"><path fill="url(#light)" stroke="none" d="M-102 136H102V270H-102Z"/><path d="M0 38V76M-5 58L0 47L5 58L0 66Z"/><path d="M-128 126Q-38 65 0 68Q38 65 128 126L114 140H-114Z"/><path fill="none" d="M-128 126H128M-89 126Q-30 72 0 68Q30 72 89 126M-38 126Q-12 72 0 68Q12 72 38 126M-119 133H119"/>
+<use href="#pillar" x="-97"/><use href="#pillar" x="-61"/><use href="#pillar" x="-22"/><use href="#pillar" x="22"/><use href="#pillar" x="61"/><use href="#pillar" x="97"/>
+<path d="M-124 269V260H124V269M-142 280V270H142V280"/></g><path fill="#061f28" d="M0 225Q400 290 700 279Q1100 287 1400 225V300H0"/></svg></div>
+<main><section id="home"><h1>فال حافظ</h1><button id="draw"><svg id="lace" aria-hidden="true" viewBox="-120 -120 240 240" fill="none" stroke="#edc17e" stroke-width=".9"></svg><span>فال</span></button><p id="hint">نیت کن و دل به حافظ بسپار</p></section>
+<section hidden id="reading"><article><h2 tabindex="-1" id="title"></h2><div id="verses"></div><button id="toggle" aria-expanded="false" aria-controls="notes">شرح</button><section id="notes" hidden></section></article><footer><button id="again">فال دیگر</button><button id="back">بازگشت</button></footer></section></main>
+<div role="alert" id="error"></div><input hidden type="file" webkitdirectory multiple id="files">
+<script>
+const $=id=>document.getElementById(id), local=location.protocol==='file:', valid=n=>/^\d+\.md$/i.test(n);
+for(let i=0;i<115;i++){
+ const s=document.createElement('i');s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*94}%;width:${1+Math.random()*2}px;aspect-ratio:1;animation-delay:-${Math.random()*6}s`;$('night').prepend(s)
+}
+$('lace').innerHTML=Array.from({length:24},(_,i)=>`<g transform="rotate(${15*i})"><path d="M0 -84Q-16 -91 0 -111Q16 -91 0 -84M0 -85Q25 -110 22 -82"/><circle cy="-98" r="2.2" fill="#e7b875"/><circle cy="-116" r="1"/></g>`).join('');
+let folder,selected,last;
+async function read(url){const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw Error();return r.text()}
+async function list(){
+ if(folder){const names=[];for await(const e of folder.values())if(e.kind==='file'&&valid(e.name))names.push(e.name);return names}
+ if(selected)return [...selected.keys()];
+ const doc=new DOMParser().parseFromString(await read('01-Ghazals/'),'text/html');
+ return [...new Set([...doc.links].map(a=>a.getAttribute('href').split('/').pop()).filter(valid))]
+}
+function parse(md){
+ const text=md.replace(/\r/g,'').split(/^##[ \t]+متن غزل[ \t]*$/m)[1]?.split(/^#{1,6}\s/m)[0];
+ const lines=text?.split('\n').map(l=>l.trim().replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/\[\[([^\]]+)\]\]/g,(_,v)=>v.split('|').pop().split('/').pop()).replace(/ +([،؛؟!])/g,'$1')).filter(Boolean);
+ if(!lines?.length||lines.length%2)throw Error();return lines
+}
+function commentary(md){
+ const parts=md.replace(/\r/g,'').split(/^##[ \t]+متن غزل[ \t]*$/m);
+ const extra=parts[0].match(/^## [\s\S]*/m)?.[0].replace(/^>.*$/gm,'')||'';
+ const body=((parts[1].match(/^#{1,6} [\s\S]*/m)?.[0]||'')+'\n'+extra).replace(/<!--[\s\S]*?-->/g,'');
+ const box=$('notes');box.replaceChildren();let group;
+ for(let line of body.split('\n')){
+  line=line.trim();if(!line)continue;
+  const tag=/^##? /.test(line)?'h3':/^###/.test(line)?'h4':line.startsWith('- ')?'li':line.startsWith('>')?'blockquote':'p';
+  const text=line.replace(/^(?:#+ |(?:- )+|> *)/,'').replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/\[\[([^\]]+)\]\]/g,(_,s)=>s.split('|').pop().split('/').pop()).trim();
+  if(!text)continue;
+  const node=document.createElement(tag);
+  text.split('**').forEach((s,i)=>{if(i%2){const b=document.createElement('strong');b.textContent=s;node.append(b)}else node.append(s)});
+  if(tag==='li'){
+   if(!group||group.tagName!=='UL'){group=document.createElement('ul');box.append(group)}group.append(node)
+  }else{box.append(node);group=null}
+ }
+ const src=parts[0].match(/https:\/\/ganjoor\.net\/hafez\/ghazal\/sh\d+/);
+ if(src){const a=document.createElement('a');a.href=src[0];a.target='_blank';a.rel='noopener noreferrer';a.textContent='متن غزل در گنجور ↗';box.append(a)}
+ if(!box.childNodes.length)box.textContent='برای این غزل هنوز شرحی ثبت نشده است.';
+}
+function showNotes(open){$('notes').hidden=!open;$('toggle').setAttribute('aria-expanded',String(open))}
+$('toggle').onclick=()=>{showNotes($('notes').hidden);if(!$('notes').hidden)$('toggle').scrollIntoView({block:'center'})};
+function askFolder(){
+ folder=selected=null;
+ const btn=document.createElement('button');btn.textContent='انتخاب پوشه';btn.onclick=pick;
+ $('error').replaceChildren('دسترسی به پوشهٔ 01-Ghazals کنار فایل ممکن نشد. لطفاً آن را انتخاب کن.',btn);
+}
+async function pick(){
+ if(window.showDirectoryPicker){try{folder=await showDirectoryPicker({mode:'read'});return draw()}catch(e){if(e.name==='AbortError')return}}
+ $('files').value='';$('files').click()
+}
+async function draw(){
+ $('error').textContent='';
+
+ const buttons=document.querySelectorAll('button');buttons.forEach(b=>b.disabled=true);
+ try{
+ let names;try{names=await list();if(!names.length)throw Error()}catch{askFolder();if(local&&navigator.userActivation?.isActive)await pick();return}if(names.length>1)names=names.filter(n=>n!==last);
+ if(!names.length)throw Error();const name=names[Math.floor(Math.random()*names.length)];
+ const md=folder?await (await (await folder.getFileHandle(name)).getFile()).text():selected?await selected.get(name).text():await read('01-Ghazals/'+name);
+ const lines=parse(md), frag=document.createDocumentFragment();showNotes(false);commentary(md);
+ for(let i=0;i<lines.length;i+=2){const p=document.createElement('p');for(const l of lines.slice(i,i+2)){const span=document.createElement('span');span.textContent=l;p.append(span)}p.style.animationDelay=Math.min(i*45,500)+'ms';frag.append(p)}
+ last=name;$('verses').replaceChildren(frag);$('title').textContent='غزل شمارهٔ '+parseInt(name).toLocaleString('fa-IR');$('home').hidden=true;$('reading').hidden=false;scrollTo(0,0);$('title').focus({preventScroll:true});
+ }catch(e){askFolder()}
+ finally{buttons.forEach(b=>b.disabled=false)}
+}
+$('files').onchange=e=>{selected=new Map([...e.target.files].filter(f=>valid(f.name)&&f.webkitRelativePath.split('/').length===2).map(f=>[f.name,f]));draw()};
+$('draw').onclick=$('again').onclick=draw;$('back').onclick=()=>{$('error').textContent='';$('reading').hidden=true;$('home').hidden=false;$('hint').textContent='نیت کن و دل به حافظ بسپار';scrollTo(0,0);$('draw').focus()};
+</script></html>
