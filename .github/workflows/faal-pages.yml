@@ -1,0 +1,45 @@
+name: Publish Faal
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  publish:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    concurrency: faal-pages
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build static site
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re, shutil
+          output = Path('_site/01-Ghazals')
+          output.mkdir(parents=True)
+          for page in ('index.html', 'faal.html'):
+              shutil.copyfile('faal.html', output.parent / page)
+          links = ['<!doctype html><meta charset="utf-8"><title>Ghazals</title>']
+          for f in sorted(Path('01-Ghazals').iterdir()):
+              if f.is_symlink() or not f.is_file() or not re.fullmatch(r'[0-9]+\.md', f.name):
+                  continue
+              shutil.copyfile(f, output / f.name)
+              links.append(f'<a href="{f.name}">{f.stem}</a>')
+          if len(links) == 1:
+              raise SystemExit('No numbered Markdown files in 01-Ghazals')
+          (output / 'index.html').write_text('\n'.join(links), encoding='utf-8')
+          print('Ghazals:', len(links)-1)
+          PY
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v5
