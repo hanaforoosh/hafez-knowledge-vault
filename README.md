@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./resources/images/hafez.jpg" alt="حافظ شیرازی" width="720">
+  <img src="./resources/images/hafez.png" alt="حافظ شیرازی" width="720">
 </p>
 
 <h1 align="center">دفتر پژوهش و خوانش دیوان حافظ</h1>
@@ -118,5 +118,5 @@
 این مخزن یک پروژهٔ پژوهشی و یادداشت‌برداری شخصی است. حقوق متن شعر، تصاویر و منابع بیرونی تابع حقوق صاحبان و منابع اصلی آن‌هاست. تصویر حافظ باید در مسیر زیر قرار گیرد:
 
 ```text
-./resources/images/hafez.jpg
+./resources/images/hafez.png
 ```
