@@ -32,7 +32,7 @@ h2{color:#956333;font:400 22px/2 'Noto Naskh Arabic',serif;outline:none}h2:befor
 <use href="#pillar" x="-97"/><use href="#pillar" x="-61"/><use href="#pillar" x="-22"/><use href="#pillar" x="22"/><use href="#pillar" x="61"/><use href="#pillar" x="97"/>
 <path d="M-124 269V260H124V269M-142 280V270H142V280"/></g><path fill="#061f28" d="M0 225Q400 290 700 279Q1100 287 1400 225V300H0"/></svg></div>
 <main><section id="home"><h1>فال حافظ</h1><button id="draw"><svg id="lace" aria-hidden="true" viewBox="-120 -120 240 240" fill="none" stroke="#edc17e" stroke-width=".9"></svg><span>فال</span></button><p id="hint">نیت کن و دل به حافظ بسپار</p></section>
-<section hidden id="reading"><article><h2 tabindex="-1" id="title"></h2><div id="verses"></div><button id="toggle" aria-expanded="false" aria-controls="notes">شرح</button><section id="notes" hidden></section></article><footer><button id="again">فال دیگر</button><button id="back">بازگشت</button></footer></section></main>
+<section hidden id="reading"><article><h2 tabindex="-1" id="title"></h2><div id="verses"></div><button id="toggle" aria-expanded="false" aria-controls="notes">شرح</button><section id="notes" hidden></section></article><footer><button id="again">فال دیگر</button><button id="share">اشتراک</button><button id="back">بازگشت</button></footer></section></main>
 <div role="alert" id="error"></div><input hidden type="file" webkitdirectory multiple id="files">
 <script>
 const $=id=>document.getElementById(id), local=location.protocol==='file:', valid=n=>/^\d+\.md$/i.test(n);
@@ -75,6 +75,19 @@ function commentary(md){
 }
 function showNotes(open){$('notes').hidden=!open;$('toggle').setAttribute('aria-expanded',String(open))}
 $('toggle').onclick=()=>{showNotes($('notes').hidden);if(!$('notes').hidden)$('toggle').scrollIntoView({block:'center'})};
+function shareUrl(){const url=new URL(location.href);url.searchParams.set('ghazal',parseInt(last,10));return url.href}
+function setGhazalUrl(){const url=new URL(location.href);url.searchParams.set('ghazal',parseInt(last,10));history.replaceState(null,'',url)}
+async function share(){
+ if(!last)return;
+ const url=shareUrl(),button=$('share'),original=button.textContent;
+ try{
+  if(navigator.share)await navigator.share({title:$('title').textContent,text:'فال حافظ — '+$('title').textContent,url});
+  else if(navigator.clipboard)await navigator.clipboard.writeText(url);
+  else throw Error();
+  button.textContent=navigator.share?'فرستاده شد':'لینک کپی شد';
+ }catch(e){if(e.name!=='AbortError')button.textContent='کپی نشد'}
+ setTimeout(()=>button.textContent=original,2200)
+}
 function askFolder(){
  folder=selected=null;
  const btn=document.createElement('button');btn.textContent='انتخاب پوشه';btn.onclick=pick;
@@ -84,20 +97,21 @@ async function pick(){
  if(window.showDirectoryPicker){try{folder=await showDirectoryPicker({mode:'read'});return draw()}catch(e){if(e.name==='AbortError')return}}
  $('files').value='';$('files').click()
 }
-async function draw(){
+async function draw(preferred){
  $('error').textContent='';
 
  const buttons=document.querySelectorAll('button');buttons.forEach(b=>b.disabled=true);
  try{
- let names;try{names=await list();if(!names.length)throw Error()}catch{askFolder();if(local&&navigator.userActivation?.isActive)await pick();return}if(names.length>1)names=names.filter(n=>n!==last);
+ let names;try{names=await list();if(!names.length)throw Error()}catch{askFolder();if(local&&navigator.userActivation?.isActive)await pick();return}if(preferred){const exact=names.find(n=>parseInt(n,10)===preferred);if(exact)names=[exact]}else if(names.length>1)names=names.filter(n=>n!==last);
  if(!names.length)throw Error();const name=names[Math.floor(Math.random()*names.length)];
  const md=folder?await (await (await folder.getFileHandle(name)).getFile()).text():selected?await selected.get(name).text():await read('01-Ghazals/'+name);
  const lines=parse(md), frag=document.createDocumentFragment();showNotes(false);commentary(md);
  for(let i=0;i<lines.length;i+=2){const p=document.createElement('p');for(const l of lines.slice(i,i+2)){const span=document.createElement('span');span.textContent=l;p.append(span)}p.style.animationDelay=Math.min(i*45,500)+'ms';frag.append(p)}
- last=name;$('verses').replaceChildren(frag);$('title').textContent='غزل شمارهٔ '+parseInt(name).toLocaleString('fa-IR');$('home').hidden=true;$('reading').hidden=false;scrollTo(0,0);$('title').focus({preventScroll:true});
+ last=name;$('verses').replaceChildren(frag);$('title').textContent='غزل شمارهٔ '+parseInt(name).toLocaleString('fa-IR');setGhazalUrl();document.title=$('title').textContent+' | فال حافظ';$('home').hidden=true;$('reading').hidden=false;scrollTo(0,0);$('title').focus({preventScroll:true});
  }catch(e){askFolder()}
  finally{buttons.forEach(b=>b.disabled=false)}
 }
-$('files').onchange=e=>{selected=new Map([...e.target.files].filter(f=>valid(f.name)&&f.webkitRelativePath.split('/').length===2).map(f=>[f.name,f]));draw()};
-$('draw').onclick=$('again').onclick=draw;$('back').onclick=()=>{$('error').textContent='';$('reading').hidden=true;$('home').hidden=false;$('hint').textContent='نیت کن و دل به حافظ بسپار';scrollTo(0,0);$('draw').focus()};
+$('files').onchange=e=>{selected=new Map([...e.target.files].filter(f=>valid(f.name)&&f.webkitRelativePath.split('/').length===2).map(f=>[f.name,f]));draw(Number(new URL(location.href).searchParams.get('ghazal'))||undefined)};
+$('draw').onclick=$('again').onclick=()=>draw();$('share').onclick=share;$('back').onclick=()=>{const url=new URL(location.href);url.searchParams.delete('ghazal');history.replaceState(null,'',url);document.title='فال حافظ';$('error').textContent='';$('reading').hidden=true;$('home').hidden=false;$('hint').textContent='نیت کن و دل به حافظ بسپار';scrollTo(0,0);$('draw').focus()};
+const requested=Number(new URL(location.href).searchParams.get('ghazal'));if(Number.isInteger(requested)&&requested>0)draw(requested);
 </script></html>
