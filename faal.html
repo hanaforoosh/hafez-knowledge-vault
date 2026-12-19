@@ -23,6 +23,9 @@ h2{color:#956333;font:400 22px/2 'Noto Naskh Arabic',serif;outline:none}h2:befor
 #notes h3,#notes h4{color:#89562d;margin:1.4em 0 .4em}#notes h3{text-align:center;border-top:1px solid #d9be89;padding-top:.8em}#notes p,#notes ul{margin:.55em 0}#notes ul{padding-right:1.25em}#notes li::marker{color:#a16c37}#notes blockquote{margin:1em 0;text-align:center;color:#135852;font:20px/2.6 var(--ink)}#notes a{color:#126360}#error button{display:block;margin:.5em auto}
 #credit{position:absolute;inset-inline:0;bottom:0;margin:0;padding:5px 0 max(5px,env(safe-area-inset-bottom));font-size:13px;color:#f2dcaf;background:linear-gradient(transparent,#061f28 60%)}
 #credit strong{color:var(--gold)}
+footer{flex-wrap:wrap}
+@media(max-width:540px){footer{gap:5px;padding:8px 3px}footer button{font-size:14px;padding:7px 2vw}}
+dialog{background:#092c35;color:#ffedc8;border:1px solid var(--gold);border-radius:18px;padding:20px}dialog::backdrop{background:#02121ab3}dialog p{margin:0 0 14px}dialog button{padding:6px 14px}#cancel{display:block;margin:12px auto 0;background:none;border:0}
 </style>
 <div id="night" aria-hidden="true"><svg id="garden" viewBox="0 0 1400 300" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
 <defs><linearGradient id="light" x2="0" y2="1"><stop stop-color="#ffd492"/><stop offset="1" stop-color="#db8462" stop-opacity="0"/></linearGradient>
@@ -36,8 +39,11 @@ h2{color:#956333;font:400 22px/2 'Noto Naskh Arabic',serif;outline:none}h2:befor
 <path d="M-124 269V260H124V269M-142 280V270H142V280"/></g><path fill="#061f28" d="M0 225Q400 290 700 279Q1100 287 1400 225V300H0"/></svg></div>
 <main><section id="home"><h1>فال حافظ</h1><button id="draw"><svg id="lace" aria-hidden="true" viewBox="-120 -120 240 240" fill="none" stroke="#edc17e" stroke-width=".9"></svg><span>فال</span></button><p id="hint">نیت کن و دل به حافظ بسپار</p>
 <p id="credit">ساخته شده با ❤️ توسط <strong>مَهراد</strong></p></section>
-<section hidden id="reading"><article><h2 tabindex="-1" id="title"></h2><div id="verses"></div><button id="toggle" aria-expanded="false" aria-controls="notes">شرح</button><section id="notes" hidden></section></article><footer><button id="again">فال دیگر</button><button id="share">اشتراک</button><button id="back">بازگشت</button></footer></section></main>
+<section hidden id="reading"><article><h2 tabindex="-1" id="title"></h2><div id="verses"></div><button id="toggle" aria-expanded="false" aria-controls="notes">شرح</button><section id="notes" hidden></section></article><footer><button id="again">فال دیگر</button><button id="share">اشتراک</button><button id="download" aria-haspopup="dialog">دریافت</button><button id="back">بازگشت</button></footer></section></main>
 <div role="alert" id="error"></div><input hidden type="file" webkitdirectory multiple id="files">
+<dialog id="formats" aria-labelledby="saveTitle"><p id="saveTitle">دریافت غزل کامل</p>
+<button data-format="jpg">تصویر JPG</button> <button data-format="pdf">فایل PDF</button>
+<button id="cancel">انصراف</button></dialog>
 <script>
 const $=id=>document.getElementById(id), local=location.protocol==='file:', valid=n=>/^\d+\.md$/i.test(n);
 for(let i=0;i<115;i++){
@@ -92,6 +98,73 @@ async function share(){
  }catch(e){if(e.name!=='AbortError')button.textContent='کپی نشد'}
  setTimeout(()=>button.textContent=original,2200)
 }
+// Keep the browser's line breaks and grid positions, not the visible scroll area.
+function poemCanvas(){
+ const card=$('verses').parentElement.getBoundingClientRect(),w=card.width,h=$('verses').getBoundingClientRect().bottom-card.top+42;
+ const canvas=document.createElement('canvas'),scale=Math.min(5,3000/w,15000/h,Math.sqrt(15500000/(w*h)));
+ canvas.width=Math.ceil(w*scale);canvas.height=Math.ceil(h*scale);
+ const c=canvas.getContext('2d');c.scale(canvas.width/w,canvas.height/h);
+ const angle=25*Math.PI/180,dx=Math.cos(angle),dy=Math.sin(angle),r=(w*dx+h*dy)/2;
+ const paper=c.createLinearGradient(w/2-r*dx,h/2-r*dy,w/2+r*dx,h/2+r*dy);
+ paper.addColorStop(0,'#fff8e7');paper.addColorStop(1,'#f7ebd1');c.fillStyle=paper;c.fillRect(0,0,w,h);
+ c.strokeStyle='#b89354';c.strokeRect(7.5,7.5,w-15,h-15);
+ c.direction='rtl';c.textAlign='center';
+ function text(el,str,x,y,width){
+  const style=getComputedStyle(el);c.font=style.fontSize+' '+style.fontFamily;c.fillStyle=style.color;
+  const m=c.measureText(str);c.fillText(str,x,y+(m.fontBoundingBoxAscent-m.fontBoundingBoxDescent)/2,width);
+ }
+ const title=$('title'),box=title.getBoundingClientRect();
+ text(title,'✧  '+title.textContent+'  ✧',w/2,box.top-card.top+box.height/2,w-32);
+ for(const p of $('verses').children){
+  const transform=getComputedStyle(p).transform,shift=transform==='none'?0:new DOMMatrix(transform).m42;
+  for(const span of p.children){
+   const rect=span.getBoundingClientRect(),lh=parseFloat(getComputedStyle(span).lineHeight),lines=[];
+   const range=document.createRange(),node=span.firstChild;
+   let top;
+   for(let i=0;i<node.length;i++){
+    range.setStart(node,i);range.setEnd(node,i+1);const y=range.getBoundingClientRect().top;
+    if(!lines.length||y-top>lh/2){lines.push('');top=y}
+    lines[lines.length-1]+=node.data[i];
+   }
+   lines.forEach((line,i)=>text(span,line.trim(),rect.left-card.left+rect.width/2,rect.top-card.top-shift+(i+.5)*lh,rect.width));
+  }
+  if(getComputedStyle(p,'::after').content!=='none'){
+   c.fillStyle='#bd965c';c.font='9px serif';c.fillText('◆',w/2,p.getBoundingClientRect().bottom-card.top-shift-1);
+  }
+ }
+ return canvas;
+}
+// Embed the original JPEG stream on one proportional page. Offsets are byte counts.
+function imagePdf(jpg,width,height){
+ const w=540,h=Math.round(w*height/width),parts=['%PDF-1.4\n'],offsets=[];
+ function object(...body){offsets.push(new Blob(parts).size);parts.push(`${offsets.length} 0 obj\n`,...body,'\nendobj\n')}
+ object('<< /Type /Catalog /Pages 2 0 R >>');
+ object('<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
+ object(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${w} ${h}] /Resources << /XObject << /Poem 4 0 R >> >> /Contents 5 0 R >>`);
+ object(`<< /Type /XObject /Subtype /Image /Width ${width} /Height ${height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.size} >>\nstream\n`,jpg,'\nendstream');
+ const draw=`q ${w} 0 0 ${h} 0 0 cm /Poem Do Q\n`;
+ object(`<< /Length ${draw.length} >>\nstream\n${draw}endstream`);
+ const start=new Blob(parts).size;
+ parts.push('xref\n0 6\n0000000000 65535 f \n',...offsets.map(n=>String(n).padStart(10,'0')+' 00000 n \n'),`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${start}\n%%EOF`);
+ return new Blob(parts,{type:'application/pdf'});
+}
+$('download').onclick=()=>$('formats').showModal();
+$('cancel').onclick=()=>$('formats').close();
+for(const button of document.querySelectorAll('[data-format]'))button.onclick=async()=>{
+ const ext=button.dataset.format,dialog=$('formats');
+ dialog.close();$('error').textContent='';
+ const controls=document.querySelectorAll('footer button');controls.forEach(b=>b.disabled=true);$('download').textContent='در حال ساخت…';
+ try{
+  await document.fonts.ready;
+  const canvas=poemCanvas(),jpg=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.98));
+  if(jpg?.type!=='image/jpeg')throw Error();
+  const file=ext==='pdf'?imagePdf(jpg,canvas.width,canvas.height):jpg;
+  canvas.width=0;
+  const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=`Hafez-${parseInt(last,10)}.${ext}`;
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+ }catch(e){console.error(e);$('error').textContent='ساخت فایل ممکن نشد. لطفاً دوباره تلاش کن.'}
+ finally{controls.forEach(b=>b.disabled=false);$('download').textContent='دریافت';$('download').focus({preventScroll:true})}
+};
 function askFolder(){
  folder=selected=null;
  const btn=document.createElement('button');btn.textContent='انتخاب پوشه';btn.onclick=pick;
