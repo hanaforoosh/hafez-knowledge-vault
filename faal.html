@@ -7,7 +7,7 @@
 #night{position:fixed;inset:0;overflow:hidden;z-index:-1;background:radial-gradient(ellipse at 50% 105%,#488981,transparent 62%),linear-gradient(#051326,#0a3542 75%,#164640)}
 #night i{position:absolute;background:#ffe1a3;border-radius:50%;box-shadow:0 0 6px #ffce84;animation:star 4s infinite alternate}
 @keyframes star{from{opacity:.12}to{opacity:.94}}
-#garden{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:29svh;min-width:100%;width:auto}
+#garden{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:29svh;width:max(100%,calc(29svh * 1400 / 300))}
 #home{--center:40%;height:100svh;min-height:510px;position:relative}h1{font:400 clamp(36px,6svh,59px)/2.5 var(--ink);position:absolute;bottom:calc(100% - var(--center) + min(16svh,145px));width:100%;margin:0;color:#ffe1a3}
 button{cursor:pointer;color:inherit;background:#103d43;border:1px solid #c79d62;border-radius:36px;font:inherit;padding:6px 24px;transition:.35s}button:hover{background:#20605e;box-shadow:0 0 30px #ffc37338}button:focus-visible{outline:3px solid white;outline-offset:5px}button:disabled{cursor:wait;opacity:.6}
 #draw{position:absolute;left:50%;top:var(--center);transform:translate(-50%,-50%);width:clamp(110px,20svh,170px);aspect-ratio:1;border-radius:50%;padding:0;font:400 clamp(32px,6svh,50px)/1 var(--ink);background:radial-gradient(circle at 45% 30%,#22726e,#09444b 73%);box-shadow:0 0 0 5px #072c36,0 0 0 6px #c49858,0 0 72px #e3ad5345}
@@ -31,13 +31,14 @@ footer{flex-wrap:wrap}
 @media(max-width:540px){footer{gap:5px;padding:8px 3px}footer button{font-size:14px;padding:7px 2vw}}
 dialog{background:#092c35;color:#ffedc8;border:1px solid var(--gold);border-radius:18px;padding:20px}dialog::backdrop{background:#02121ab3}dialog p{margin:0 0 14px}dialog button{padding:6px 14px}#cancel{display:block;margin:12px auto 0;background:none;border:0}
 </style>
-<div id="night" aria-hidden="true"><svg id="garden" viewBox="0 0 1400 300" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+<div id="night" aria-hidden="true"><svg id="garden" xmlns="http://www.w3.org/2000/svg">
 <defs><linearGradient id="light" x2="0" y2="1"><stop stop-color="#ffd492"/><stop offset="1" stop-color="#db8462" stop-opacity="0"/></linearGradient>
 <g id="tree"><path d="M0 0Q-46 -24 -14 -155Q0 -205 -7 -244Q17 -218 21 -127Q46 -12 0 0"/><path d="M0 0Q5 -131 -3 -205" stroke="#327068" fill="none"/></g>
 <g id="grove"><use href="#tree" x="220" y="298"/><use href="#tree" transform="translate(283 300) scale(.78)"/><use href="#tree" transform="translate(460 296) scale(.68)"/><use href="#tree" transform="translate(516 306) scale(.98)"/><use href="#tree" transform="translate(370 300) scale(1.25)"/></g>
 <linearGradient id="copper"><stop stop-color="#11373e"/><stop offset=".38" stop-color="#417b79"/><stop offset=".65" stop-color="#23585c"/><stop offset="1" stop-color="#0b2b36"/></linearGradient>
 <g id="pillar" fill="currentColor"><path d="M-10 0H10V4L7 6L5 15H-5L-7 6L-10 4ZM-5 17H5L6 117H-6ZM-7 119H7V124H-7Z"/><path stroke="#815935" opacity=".46" stroke-width="2" d="M3 17L4 117M-6 7L0 13L6 7"/></g></defs>
-<path fill="#164446" d="M0 0Q340 92 610 255Q870 203 1400 0V300H0"/><path fill="#0c343d" d="M0 140Q240 34 700 293Q1180 77 1400 160V300H0"/>
+<svg viewBox="0 0 1400 300" preserveAspectRatio="none"><path fill="#164446" d="M0 0Q340 92 610 255Q870 203 1400 0V300H0"/><path fill="#0c343d" d="M0 140Q240 34 700 293Q1180 77 1400 160V300H0"/></svg>
+<svg viewBox="0 -6 1400 306" preserveAspectRatio="xMidYMax meet">
 <g fill="#07282e"><use href="#grove"/><use href="#grove" transform="translate(1400) scale(-1 1)"/></g>
 <g id="hafezieh" transform="translate(700 0)" stroke-linejoin="round">
 <g fill="#12343a" stroke="#d5ae73" stroke-width="1.5">
@@ -54,7 +55,8 @@ dialog{background:#092c35;color:#ffedc8;border:1px solid var(--gold);border-radi
 <path d="M-75 92V77Q-75 61 -54 59Q0 56 54 59Q75 61 75 77V92Q0 88 -75 92Z"/></g>
 <path fill="none" stroke="#0a2934" stroke-width="2" d="M-59 91V76Q-59 62 -43 59Q-33 43 0 22Q33 43 43 59Q59 62 59 76V91M-31 90V75Q-31 62 -22 58Q-17 40 0 22Q17 40 22 58Q31 62 31 75V90"/>
 <path stroke="#ffe1a3" stroke-width="2" d="M0 23V15"/><circle cy="16" r="2.5" fill="#ffe1a3"/>
-</g><path fill="#061f28" d="M0 225Q400 290 700 279Q1100 287 1400 225V300H0"/></svg></div>
+</g></svg>
+<svg viewBox="0 0 1400 300" preserveAspectRatio="none"><path fill="#061f28" d="M0 225Q400 290 700 279Q1100 287 1400 225V300H0"/></svg></svg></div>
 <main><section id="home"><h1>فال حافظ</h1><button id="draw"><svg id="lace" aria-hidden="true" viewBox="-120 -120 240 240" fill="none" stroke="#edc17e" stroke-width=".9"></svg><span>فال</span></button><p id="hint">ای حافظ شیرازی، تو کاشف هر رازی</p>
 <p id="credit">ساخته شده با ❤️ توسط <strong>مَهراد</strong></p></section>
 <section hidden id="reading"><article><h2 tabindex="-1" id="title"></h2><div id="verses"></div><button id="toggle" aria-expanded="false" aria-controls="notes">شرح</button><section id="notes" hidden></section></article><footer><button id="again">فال دیگر</button><button id="share">اشتراک</button><button id="download" aria-haspopup="dialog">دریافت</button><button id="back">بازگشت</button></footer></section></main>
