@@ -20,6 +20,7 @@ button{cursor:pointer;color:inherit;background:#103d43;border:1px solid #c79d62;
 article{margin:clamp(12px,4vw,48px) auto 100px;width:min(94%,910px);padding:28px 12px 42px;background:linear-gradient(115deg,#fff8e7,#f7ebd1);color:#13383b;box-shadow:0 15px 70px #02121ab3;outline:1px solid #b89354;outline-offset:-8px;border-radius:5px}
 h2{color:#956333;font:400 22px/2 'Noto Naskh Arabic',serif;outline:none}h2:before,h2:after{content:' ✧ ';color:#b79356}
 #verses p{font:400 clamp(24px,3vw,32px)/2.65 var(--ink);margin:0 auto 1em;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3%;align-items:center;text-wrap:balance;animation:open .65s both}#verses span{white-space:nowrap;width:max-content;justify-self:center;word-spacing:.09em}#verses{padding:0 1%;overflow:clip;overflow-clip-margin:6px}footer{position:fixed;bottom:0;left:0;right:0;background:#061f2bf5;padding:10px;display:flex;justify-content:center;gap:10px}footer button:last-child{background:transparent;border-color:transparent}#error{position:fixed;top:1em;left:50%;transform:translateX(-50%);background:#4f2930;border-radius:12px;width:min(90%,480px);z-index:3}#error:not(:empty){padding:12px}
+#verses .retouched{position:relative;-webkit-text-fill-color:transparent}
 #verses .signature{color:#a11e37}
 @keyframes open{from{opacity:0;transform:translateY(14px)}}@media(max-width:790px){#verses p{grid-template-columns:minmax(0,1fr);gap:0;font-size:clamp(21px,6.25vw,29px)}#verses p:not(:last-child):after{content:'◆';font:9px/1 serif;color:#bd965c;margin-top:2em}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}[hidden]{display:none!important}
@@ -272,6 +273,12 @@ async function poemCanvas(){
   const transform=getComputedStyle(p).transform,shift=transform==='none'?0:new DOMMatrix(transform).m42;
   for(const span of p.children){
    const rect=span.getBoundingClientRect();
+   const layer=span.querySelector('canvas');
+   if(layer){
+    const box=layer.getBoundingClientRect();
+    c.drawImage(layer,box.left-card.left,box.top-card.top-shift,box.width,box.height);
+    continue;
+   }
    text(span,span.textContent,rect.left-card.left+rect.width/2,rect.top-card.top-shift+rect.height/2,rect.width);
   }
   if(getComputedStyle(p,'::after').content!=='none'){
@@ -320,20 +327,71 @@ async function pick(){
  if(window.showDirectoryPicker){try{folder=await showDirectoryPicker({mode:'read'});return draw()}catch(e){if(e.name==='AbortError')return}}
  $('files').value='';$('files').click()
 }
+// Measure the painted outline, not the advance: a Nastaliq swash can
+// extend almost a full em past the start of the line.
+const ruler=document.createElement('canvas').getContext('2d');
+function edges(s,em){
+ const m=ruler.measureText(s.textContent),unit=em/160;
+ return [m.actualBoundingBoxLeft*unit,(m.actualBoundingBoxRight-m.width)*unit];
+}
 function fitVerses(){
  const spans=[...$('verses').querySelectorAll('span')];
  if(!spans.length||!spans[0].offsetWidth)return;
- const row=spans[0].parentElement,em=parseFloat(getComputedStyle(row).fontSize);
- const column=parseFloat(getComputedStyle(row).gridTemplateColumns);
+ const row=spans[0].parentElement,style=getComputedStyle(row),em=parseFloat(style.fontSize);
+ const column=parseFloat(style.gridTemplateColumns);
+ ruler.font='160px '+style.fontFamily;ruler.direction='rtl';ruler.textAlign='left';
  for(const s of spans){s.style.transform='';s.style.wordSpacing=''}
- const widths=spans.map(s=>s.getBoundingClientRect().width);
+ const margins=spans.map(s=>edges(s,em));
+ const widths=spans.map((s,i)=>s.getBoundingClientRect().width+margins[i][0]+margins[i][1]);
  const target=Math.min(column-em*.5,[...widths].sort((a,b)=>a-b)[Math.floor(widths.length*.8)]);
  spans.forEach((s,i)=>{
   const gaps=(s.textContent.match(/ +/g)||[]).length||1;
   s.style.wordSpacing=(.09*em+Math.min(.32*em,Math.max(0,target-widths[i])/gaps))+'px';
  });
  const spaced=spans.map(s=>s.getBoundingClientRect().width);
- spans.forEach((s,i)=>s.style.transform=`scaleX(${target/spaced[i]})`);
+ spans.forEach((s,i)=>{
+  const [l,r]=margins[i],scale=target/(spaced[i]+l+r);
+  correctDots(s,em);
+  s.style.transform=`scaleX(${scale}) translateX(${(l-r)/2}px)`;
+ });
+}
+// IranNastaliq draws the two dots of فظ as overlapping contours.
+// Keep the original shaped text selectable, painting only affected runs
+// on a transparent high-resolution layer shared with the download.
+function correctDots(line,em){
+ const matches=[...line.textContent.matchAll(/(?<![\p{L}\p{M}])حافظ[اش]?(?!\p{L})/gu)];
+ if(!matches.length||!document.fonts.check('160px Divan','حافظ'))return;
+ const css=getComputedStyle(line),mark=line.querySelector('.signature');
+ const layer=line.querySelector('canvas')||document.createElement('canvas');
+ const ctx=layer.getContext('2d'),size=160,spacing=parseFloat(css.wordSpacing)*size/em;
+ const setup=()=>{ctx.font=size+'px '+css.fontFamily;ctx.direction='rtl';ctx.textAlign='left';ctx.wordSpacing=spacing+'px'};
+ setup();const str=line.textContent,m=ctx.measureText(str),pad=size,base=2*size;
+ layer.width=Math.ceil(m.width+2*pad);layer.height=3*size;setup();
+ const ruby=mark&&getComputedStyle(mark).color;
+ ctx.fillStyle=css.color;
+ if(mark){
+  const before=mark.previousSibling.textContent;
+  const right=pad+m.width-ctx.measureText(before).width;
+  const left=pad+m.width-ctx.measureText(before+mark.textContent).width;
+  ctx.fillText(before,right,base);
+  ctx.fillText(str.slice(before.length+mark.textContent.length),pad,base);
+  ctx.fillStyle=ruby;ctx.fillText(mark.textContent,left,base);
+ }else ctx.fillText(str,pad,base);
+ for(const hit of matches){
+  const x=pad+m.width-ctx.measureText(str.slice(0,hit.index+hit[0].length)).width;
+  const [start,bottom]=hit[0].endsWith('ش')?[1900,2090]:hit[0].endsWith('ا')?[800,1420]:[650,1408];
+  ctx.save();ctx.fillStyle=mark&&hit.index===mark.previousSibling.textContent.length?ruby:css.color;ctx.translate(x,base);ctx.scale(size/2048,-size/2048);
+  ctx.clearRect(start-35,bottom,660,640);
+  for(const dx of [0,455]){
+   ctx.beginPath();ctx.moveTo(start+dx+130,bottom+545);ctx.lineTo(start+dx+318,bottom+370);
+   ctx.quadraticCurveTo(start+dx+350,bottom+320,start+dx+205,bottom+166);
+   ctx.lineTo(start+dx,bottom+325);ctx.closePath();ctx.fill();
+  }
+  ctx.restore();
+ }
+ const y=(parseFloat(css.lineHeight)/2+(m.fontBoundingBoxAscent-m.fontBoundingBoxDescent)*em/size/2-base*em/size);
+ layer.style.cssText=`position:absolute;pointer-events:none;left:${-100*pad/m.width}%;width:${100*layer.width/m.width}%;height:3em;top:${y}px`;
+ layer.setAttribute('aria-hidden','true');line.append(layer);line.classList.add('retouched');
 }
 new ResizeObserver(fitVerses).observe($('verses'));
 window.addEventListener('resize',fitVerses);
