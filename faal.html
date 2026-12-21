@@ -19,8 +19,8 @@ button{cursor:pointer;color:inherit;background:#103d43;border:1px solid #c79d62;
 #hint{position:absolute;top:calc(var(--center) + clamp(90px,17svh,151px));margin:0;width:100%;color:#ffe1a3;font:400 clamp(18px,5.6vw,29px)/2.4 var(--ink);text-wrap:balance;text-shadow:0 2px 6px #091521}
 article{margin:clamp(12px,4vw,48px) auto 100px;width:min(94%,910px);padding:28px 12px 42px;background:linear-gradient(115deg,#fff8e7,#f7ebd1);color:#13383b;box-shadow:0 15px 70px #02121ab3;outline:1px solid #b89354;outline-offset:-8px;border-radius:5px}
 h2{color:#956333;font:400 22px/2 'Noto Naskh Arabic',serif;outline:none}h2:before,h2:after{content:' ✧ ';color:#b79356}
-#verses p{font:400 clamp(24px,3vw,32px)/2.25 var(--ink);margin:0 auto 1em;display:grid;grid-template-columns:1fr 1fr;gap:3%;align-items:center;text-wrap:balance;animation:open .65s both}#verses span{overflow-wrap:anywhere}#verses{padding:0 1%}footer{position:fixed;bottom:0;left:0;right:0;background:#061f2bf5;padding:10px;display:flex;justify-content:center;gap:10px}footer button:last-child{background:transparent;border-color:transparent}#error{position:fixed;top:1em;left:50%;transform:translateX(-50%);background:#4f2930;border-radius:12px;width:min(90%,480px);z-index:3}#error:not(:empty){padding:12px}
-@keyframes open{from{opacity:0;transform:translateY(14px)}}@media(max-width:790px){#verses p{grid-template-columns:1fr;gap:0;font-size:clamp(21px,6.25vw,29px)}#verses p:not(:last-child):after{content:'◆';font:9px/1 serif;color:#bd965c;margin-top:2em}}
+#verses p{font:400 clamp(24px,3vw,32px)/2.65 var(--ink);margin:0 auto 1em;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3%;align-items:center;text-wrap:balance;animation:open .65s both}#verses span{white-space:nowrap;width:max-content;justify-self:center;word-spacing:.09em}#verses{padding:0 1%;overflow:clip;overflow-clip-margin:6px}footer{position:fixed;bottom:0;left:0;right:0;background:#061f2bf5;padding:10px;display:flex;justify-content:center;gap:10px}footer button:last-child{background:transparent;border-color:transparent}#error{position:fixed;top:1em;left:50%;transform:translateX(-50%);background:#4f2930;border-radius:12px;width:min(90%,480px);z-index:3}#error:not(:empty){padding:12px}
+@keyframes open{from{opacity:0;transform:translateY(14px)}}@media(max-width:790px){#verses p{grid-template-columns:minmax(0,1fr);gap:0;font-size:clamp(21px,6.25vw,29px)}#verses p:not(:last-child):after{content:'◆';font:9px/1 serif;color:#bd965c;margin-top:2em}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}[hidden]{display:none!important}
 #toggle{color:#ffedc8;min-width:118px}#toggle:after{content:'⌄';margin-right:12px;display:inline-block}#toggle[aria-expanded=true]:after{transform:rotate(180deg)}
 /* Copyright 2015 The Vazirmatn Project Authors (https://github.com/rastikerdar/vazirmatn)
@@ -248,7 +248,12 @@ async function poemCanvas(){
  c.direction='rtl';c.textAlign='center';
  function text(el,str,x,y,width){
   const style=getComputedStyle(el);c.font=style.fontSize+' '+style.fontFamily;c.fillStyle=style.color;
-  const m=c.measureText(str);c.fillText(str,x,y+(m.fontBoundingBoxAscent-m.fontBoundingBoxDescent)/2,width);
+  c.save();
+  if(el.tagName==='SPAN')c.wordSpacing=style.wordSpacing;
+  const m=c.measureText(str);
+  c.translate(x,y+(m.fontBoundingBoxAscent-m.fontBoundingBoxDescent)/2);
+  if(el.tagName==='SPAN'&&m.width)c.scale(width/m.width,1);
+  c.fillText(str,0,0,el.tagName==='SPAN'?m.width:width);c.restore();
  }
  const title=$('title'),box=title.getBoundingClientRect();
  text(title,'✧  '+title.textContent+'  ✧',w/2,box.top-card.top+box.height/2,w-32);
@@ -311,6 +316,23 @@ async function pick(){
  if(window.showDirectoryPicker){try{folder=await showDirectoryPicker({mode:'read'});return draw()}catch(e){if(e.name==='AbortError')return}}
  $('files').value='';$('files').click()
 }
+function fitVerses(){
+ const spans=[...$('verses').querySelectorAll('span')];
+ if(!spans.length||!spans[0].offsetWidth)return;
+ const row=spans[0].parentElement,em=parseFloat(getComputedStyle(row).fontSize);
+ const column=parseFloat(getComputedStyle(row).gridTemplateColumns);
+ for(const s of spans){s.style.transform='';s.style.wordSpacing=''}
+ const widths=spans.map(s=>s.getBoundingClientRect().width);
+ const target=Math.min(column-em*.5,[...widths].sort((a,b)=>a-b)[Math.floor(widths.length*.8)]);
+ spans.forEach((s,i)=>{
+  const gaps=(s.textContent.match(/ +/g)||[]).length||1;
+  s.style.wordSpacing=(.09*em+Math.min(.32*em,Math.max(0,target-widths[i])/gaps))+'px';
+ });
+ const spaced=spans.map(s=>s.getBoundingClientRect().width);
+ spans.forEach((s,i)=>s.style.transform=`scaleX(${target/spaced[i]})`);
+}
+new ResizeObserver(fitVerses).observe($('verses'));
+window.addEventListener('resize',fitVerses);
 async function draw(preferred){
  $('error').textContent='';
 
@@ -321,7 +343,7 @@ async function draw(preferred){
  const md=folder?await (await (await folder.getFileHandle(name)).getFile()).text():selected?await selected.get(name).text():await read('01-Ghazals/'+name);
  const lines=parse(md), frag=document.createDocumentFragment();showNotes(false);commentary(md);
  for(let i=0;i<lines.length;i+=2){const p=document.createElement('p');for(const l of lines.slice(i,i+2)){const span=document.createElement('span');span.textContent=l;p.append(span)}p.style.animationDelay=Math.min(i*45,500)+'ms';frag.append(p)}
- last=name;$('verses').replaceChildren(frag);$('title').textContent='غزل شمارهٔ '+parseInt(name).toLocaleString('fa-IR');setGhazalUrl();document.title=$('title').textContent+' | فال حافظ';$('home').hidden=true;$('reading').hidden=false;scrollTo(0,0);$('title').focus({preventScroll:true});
+ last=name;$('verses').replaceChildren(frag);$('title').textContent='غزل شمارهٔ '+parseInt(name).toLocaleString('fa-IR');setGhazalUrl();document.title=$('title').textContent+' | فال حافظ';$('home').hidden=true;$('reading').hidden=false;fitVerses();document.fonts.ready.then(fitVerses);scrollTo(0,0);$('title').focus({preventScroll:true});
  }catch(e){askFolder()}
  finally{buttons.forEach(b=>b.disabled=false)}
 }
