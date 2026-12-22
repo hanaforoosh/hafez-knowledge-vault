@@ -144,7 +144,7 @@ nav{gap:clamp(4px,2.3vw,24px)}nav a{padding:5px clamp(4px,1vw,10px);border-radiu
 #verses :is(a,em):is(:active,.goldPress){background:#f1ca78aa!important;border-radius:6px}
 </style>
 <style>
-nav,.browse,#library,#entry,#tip,#guide,footer{font-family:Vazirmatn,Tahoma,sans-serif}
+nav,.browse,#library,#entry,#tip,footer{font-family:Vazirmatn,Tahoma,sans-serif}
 nav{display:flex;align-items:center;justify-content:center;gap:clamp(10px,4vw,34px);position:relative;z-index:1;font-size:clamp(13px,3.65vw,16px);padding:9px 0}
 nav a,footer a{color:var(--gold);text-decoration:none;padding:5px 0}nav a:hover,footer a:hover{color:white}
 #home{--center:43%}#home nav{background:linear-gradient(#051326aa,transparent)}
@@ -159,7 +159,7 @@ nav a,footer a{color:var(--gold);text-decoration:none;padding:5px 0}nav a:hover,
 #entry{font-size:18px;line-height:2.1}#entry a,#notes a{color:#11625e;text-underline-offset:4px;text-decoration-color:#bd965c}#entry h3,#entry h4{color:#85562e}#entry ul{padding-inline-start:1.2em}#entry li{margin:.6em 0}
 #verses a,#verses em{color:inherit;font:inherit;text-decoration:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;cursor:help}#verses a{cursor:pointer}#verses :is(a,em):is(:hover,:focus-visible){background:#be904324;border-radius:5px}
 #tip{position:fixed;z-index:5;max-width:min(340px,92vw);padding:10px 16px;border:1px solid #c29c58;border-radius:14px;background:#0a3539;color:#fff6e0;box-shadow:0 6px 28px #04182040;text-align:right;pointer-events:none;line-height:1.9}
-#tip b{color:#f7d18f}#guide{font-size:14px;color:#79502e;margin:14px 8px}footer{z-index:2;align-items:center}footer a{padding:6px}#more{color:#fff4d9;margin:15px auto;display:block}
+#tip b{color:#f7d18f}footer{z-index:2;align-items:center}footer a{padding:6px}#more{color:#fff4d9;margin:15px auto;display:block}
 @media(max-height:680px){#home{--center:44%;min-height:570px}#home h1{font-size:32px;bottom:calc(56% + 86px)}#hint{font-size:18px}nav{padding:3px 0}}
 @media(max-width:540px){footer a,footer button{font-size:13px;padding:6px 1.6vw}#results a{font-size:16px}#entry{font-size:17px}#filters a{padding:3px 9px}}
 </style>
@@ -191,7 +191,7 @@ nav a,footer a{color:var(--gold);text-decoration:none;padding:5px 0}nav a:hover,
 <svg viewBox="0 0 1400 300" preserveAspectRatio="none"><path fill="#061f28" d="M0 225Q400 290 700 279Q1100 287 1400 225V300H0"/></svg></svg></div>
 <main><section id="home"><nav><a href="?">خانه</a><a href="?section=0">دانشنامه</a><a href="?section=1">غزلیات</a><a href="?about">درباره</a><a href="?version">نسخه</a></nav><h1>گنجنامه حافظ</h1><button id="draw"><svg id="lace" aria-hidden="true" viewBox="-120 -120 240 240" fill="none" stroke="#edc17e" stroke-width=".9"></svg><span>فال</span></button><p id="hint">ای حافظ شیرازی، تو کاشف هر رازی</p>
 <p id="credit">ساخته شده با ❤️ توسط <strong>مَهراد</strong></p></section>
-<section hidden id="reading"><article><h2 tabindex="-1" id="title"></h2><div id="verses"></div><p id="guide">برای دیدن معنی، انگشت یا نشانگر را روی واژه‌ای با نشان طلایی نگه دارید. برای رفتن به مدخل، روی آن بزنید.</p><button id="toggle" aria-expanded="false" aria-controls="notes">شرح</button><section id="notes" hidden></section></article><footer><button id="again">فال دیگر</button><button id="share">اشتراک</button><button id="download" aria-haspopup="dialog">دریافت</button><a href="?section=0">فهرست</a><button id="back">بازگشت</button></footer></section>
+<section hidden id="reading"><article><h2 tabindex="-1" id="title"></h2><div id="verses"></div><button id="toggle" aria-expanded="false" aria-controls="notes">شرح</button><section id="notes" hidden></section></article><footer><button id="again">فال دیگر</button><button id="share">اشتراک</button><button id="download" aria-haspopup="dialog">دریافت</button><a href="?section=0">فهرست</a><button id="back">بازگشت</button></footer></section>
 <section id="pages" hidden><nav><a href="?">خانه</a><a href="?section=0">دانشنامه</a><a href="?section=1">غزلیات</a><a href="?about">درباره</a><a href="?version">نسخه</a></nav>
 <article id="library" hidden><h2>فهرست</h2><input type="search" id="query" placeholder="شمارهٔ غزل، واژه یا عبارت…" aria-label="شمارهٔ غزل یا عبارت در بخش انتخابی"><div id="filters"></div><p id="count" role="status">در حال دریافت فهرست…</p><ul id="results"></ul><button id="more" hidden>نمایش بیشتر</button></article>
 <article id="entry" hidden><a id="category"></a><h2 id="heading"></h2><div id="bodyText"></div></article></section></main><aside role="tooltip" id="tip" hidden></aside>
