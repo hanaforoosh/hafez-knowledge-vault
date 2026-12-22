@@ -131,6 +131,26 @@ footer{flex-wrap:wrap}
 @media(max-width:540px){footer{gap:5px;padding:8px 3px}footer button{font-size:14px;padding:7px 2vw}}
 dialog{background:#092c35;color:#ffedc8;border:1px solid var(--gold);border-radius:18px;padding:20px}dialog::backdrop{background:#02121ab3}dialog p{margin:0 0 14px}dialog button{padding:6px 14px}#cancel{display:block;margin:12px auto 0;background:none;border:0}
 </style>
+<style>
+nav,.browse,#library,#entry,#tip,#guide,footer{font-family:Vazirmatn,Tahoma,sans-serif}
+nav{display:flex;align-items:center;justify-content:center;gap:clamp(10px,4vw,34px);position:relative;z-index:1;font-size:clamp(13px,3.65vw,16px);padding:9px 0}
+nav a,footer a{color:var(--gold);text-decoration:none;padding:5px 0}nav a:hover,footer a:hover{color:white}
+#home{--center:43%}#home nav{background:linear-gradient(#051326aa,transparent)}
+#library,#entry{max-width:800px;padding:22px clamp(20px,5vw,52px) 40px;margin:12px auto 60px;text-align:right;overflow-wrap:anywhere}
+#library h2,#entry h2{text-align:center;font-family:inherit;margin:.4em auto}
+#filters{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:12px auto}
+#filters a{border:1px solid #cbb78e;color:#18544f;text-decoration:none;padding:3px 12px;border-radius:22px;font-size:15px}
+#filters a.active,#filters a:hover{background:#124e4b;color:#fff4d9}
+#query{width:100%;font:inherit;padding:8px 15px;border:1px solid #c1a574;border-radius:12px;background:#fffaf1;color:#143e3d;outline-color:#13645e}
+#results{list-style:none;margin:0;padding:0}#results a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 5px;border-top:1px solid #dbc598;color:#124e4b;text-decoration:none;font-size:17px}
+#results a:hover,#results a:focus{background:#ead9b966}#results small,#count,#category{color:#85562e;font-size:14px;white-space:nowrap}#category{text-align:center;display:block}
+#entry{font-size:18px;line-height:2.1}#entry a,#notes a{color:#11625e;text-underline-offset:4px;text-decoration-color:#bd965c}#entry h3,#entry h4{color:#85562e}#entry ul{padding-inline-start:1.2em}#entry li{margin:.6em 0}
+#verses a,#verses em{color:inherit;font:inherit;text-decoration:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;cursor:help}#verses a{cursor:pointer}#verses :is(a,em):is(:hover,:focus-visible){background:#be904324;border-radius:5px}
+#tip{position:fixed;z-index:5;max-width:min(340px,92vw);padding:10px 16px;border:1px solid #c29c58;border-radius:14px;background:#0a3539;color:#fff6e0;box-shadow:0 6px 28px #04182040;text-align:right;pointer-events:none;line-height:1.9}
+#tip b{color:#f7d18f}#guide{font-size:14px;color:#79502e;margin:14px 8px}footer{z-index:2;align-items:center}footer a{padding:6px}#more{color:#fff4d9;margin:15px auto;display:block}
+@media(max-height:680px){#home{--center:44%;min-height:570px}#home h1{font-size:32px;bottom:calc(56% + 86px)}#hint{font-size:18px}nav{padding:3px 0}}
+@media(max-width:540px){footer a,footer button{font-size:13px;padding:6px 1.6vw}#results a{font-size:16px}#entry{font-size:17px}#filters a{padding:3px 9px}}
+</style>
 <div id="night" aria-hidden="true"><svg id="garden" xmlns="http://www.w3.org/2000/svg">
 <defs><linearGradient id="light" x2="0" y2="1"><stop stop-color="#ffd492"/><stop offset="1" stop-color="#db8462" stop-opacity="0"/></linearGradient>
 <g id="tree"><path d="M0 0Q-46 -24 -14 -155Q0 -205 -7 -244Q17 -218 21 -127Q46 -12 0 0"/><path d="M0 0Q5 -131 -3 -205" stroke="#327068" fill="none"/></g>
@@ -157,9 +177,12 @@ dialog{background:#092c35;color:#ffedc8;border:1px solid var(--gold);border-radi
 <path stroke="#ffe1a3" stroke-width="2" d="M0 23V15"/><circle cy="16" r="2.5" fill="#ffe1a3"/>
 </g></svg>
 <svg viewBox="0 0 1400 300" preserveAspectRatio="none"><path fill="#061f28" d="M0 225Q400 290 700 279Q1100 287 1400 225V300H0"/></svg></svg></div>
-<main><section id="home"><h1>فال حافظ</h1><button id="draw"><svg id="lace" aria-hidden="true" viewBox="-120 -120 240 240" fill="none" stroke="#edc17e" stroke-width=".9"></svg><span>فال</span></button><p id="hint">ای حافظ شیرازی، تو کاشف هر رازی</p>
+<main><section id="home"><nav><a href="?section=1">غزل‌ها</a><a href="?section=0">دانشنامه و جست‌وجو</a><a href="?about">درباره</a><a href="?version">نسخه</a></nav><h1>حافظ</h1><button id="draw"><svg id="lace" aria-hidden="true" viewBox="-120 -120 240 240" fill="none" stroke="#edc17e" stroke-width=".9"></svg><span>فال</span></button><p id="hint">ای حافظ شیرازی، تو کاشف هر رازی</p>
 <p id="credit">ساخته شده با ❤️ توسط <strong>مَهراد</strong></p></section>
-<section hidden id="reading"><article><h2 tabindex="-1" id="title"></h2><div id="verses"></div><button id="toggle" aria-expanded="false" aria-controls="notes">شرح</button><section id="notes" hidden></section></article><footer><button id="again">فال دیگر</button><button id="share">اشتراک</button><button id="download" aria-haspopup="dialog">دریافت</button><button id="back">بازگشت</button></footer></section></main>
+<section hidden id="reading"><article><h2 tabindex="-1" id="title"></h2><div id="verses"></div><p id="guide">برای دیدن معنی، انگشت یا نشانگر را روی واژه نگه دارید. برای رفتن به مدخل، روی آن بزنید.</p><button id="toggle" aria-expanded="false" aria-controls="notes">شرح</button><section id="notes" hidden></section></article><footer><button id="again">فال دیگر</button><button id="share">اشتراک</button><button id="download" aria-haspopup="dialog">دریافت</button><a href="?section=0">فهرست</a><button id="back">بازگشت</button></footer></section>
+<section id="pages" hidden><nav><a href="?">خانه</a><a href="?section=1">غزل‌ها</a><a href="?section=0">دانشنامه</a><a href="?about">درباره</a><a href="?version">نسخه</a></nav>
+<article id="library" hidden><h2>فهرست و جست‌وجو</h2><input type="search" id="query" placeholder="شمارهٔ غزل، واژه یا عبارت…" aria-label="جست‌وجو در بخش انتخابی"><div id="filters"></div><p id="count" role="status">در حال دریافت فهرست…</p><ul id="results"></ul><button id="more" hidden>نمایش بیشتر</button></article>
+<article id="entry" hidden><a id="category"></a><h2 id="heading"></h2><div id="bodyText"></div></article></section></main><aside role="tooltip" id="tip" hidden></aside>
 <div role="alert" id="error"></div><input hidden type="file" webkitdirectory multiple id="files">
 <dialog id="formats" aria-labelledby="saveTitle"><p id="saveTitle">دریافت غزل کامل</p>
 <button data-format="jpg">تصویر JPG</button> <button data-format="pdf">فایل PDF</button>
@@ -183,25 +206,204 @@ function parse(md){
  const lines=text?.split('\n').map(l=>l.trim().replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/\[\[([^\]]+)\]\]/g,(_,v)=>v.split('|').pop().split('/').pop()).replace(/ +([،؛؟!])/g,'$1')).filter(Boolean);
  if(!lines?.length||lines.length%2)throw Error();return lines
 }
+const sections=['همه','غزل‌ها','شخصیت‌ها','مضامین','نمادها','واژه‌نامه','سبک‌شناسی'];
+const dirs=['','01-Ghazals','02-Characters','03-Themes','04-Symbols','05-Lexicon','06-Style'];
+const params=new URLSearchParams(location.search);
+const fa=s=>String(s).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const normalize=s=>s.normalize('NFC').replace(/[\u064b-\u065f\u0670ـ]/g,'').replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[آأإ]/g,'ا').replace(/[۰-۹٠-٩]/g,c=>String(c.charCodeAt(0)&15)).replace(/\u200c/g,' ').trim().toLowerCase();
+const compact=s=>normalize(s).replace(/\s/g,'');
+const make=(tag,text)=>{const n=document.createElement(tag);n.textContent=text;return n};
+const route=path=>path.startsWith('00-Index/')?'?section='+Math.max(0,sections.map(compact).indexOf(compact(path.slice(9,-3)))):path.startsWith('01-Ghazals/')?'?ghazal='+parseInt(path.split('/')[1]):'?entry='+encodeURIComponent(path);
+async function validateLinks(root){
+ if(local)return;
+ try{
+  const paths=new Set((await indexData('catalog')).map(x=>x[0]));
+  for(const a of root.querySelectorAll('a[href^="?entry="]')){
+   const path=new URL(a.href).searchParams.get('entry');if(paths.has(path))continue;
+   const title=path.split('/')[1].slice(0,-3),alt=[...paths].filter(x=>compact(x.split('/')[1].slice(0,-3))===compact(title));
+   a.href=alt.length===1?route(alt[0]):'?section=0&q='+encodeURIComponent(title)
+  }
+ }catch{}
+}
+const linkRE=/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]|\[([^\]]+)\]\(([^)]+)\)/g;
+function resolveNote(target,dir){
+ try{
+  let path=decodeURIComponent(target.split('#')[0]).replace(/^\.\.?\//,'');
+  if(!path.includes('/'))path=(/^\d+(?:\.md)?$/.test(path)?dirs[1]:dir)+'/'+path;
+  if(/^00-Index\/[^/]+\.md$/.test(path))return path;
+  path=path.replace(/^01-ghazals\//i,'01-Ghazals/');
+  if(!path.endsWith('.md'))path+='.md';
+  const [root,file,...extra]=path.split('/');
+  if(!extra.length&&dirs.indexOf(root)>0&&file.length>3&&!file.startsWith('.')&&(root!==dirs[1]||valid(file)))return path;
+ }catch{}return ''
+}
+function partsOf(s,dir){
+ const parts=[];let start=0;
+ for(const m of s.matchAll(linkRE)){
+  if(m.index>start)parts.push({label:s.slice(start,m.index)});
+  parts.push({label:m[3]||m[2]||m[1].split('/').pop(),path:resolveNote(m[4]||m[1],dir)});start=m.index+m[0].length;
+ }
+ if(start<s.length)parts.push({label:s.slice(start)});return parts
+}
+function inline(parent,s,dir){
+ for(const {label,path} of partsOf(s,dir)){
+  if(!path){parent.append(label);continue}
+  const a=make('a',path.startsWith(dirs[1]+'/')&&/^\d+$/.test(label)?'غزل '+fa(label):label);a.href=route(path);parent.append(a)
+ }
+}
+function glossary(md){
+ const items=[];let section='';
+ for(const line of md.split(/\r?\n/)){
+  if(line.startsWith('## '))section=line.slice(3);
+  if(!/^واژه|^شخصیت|^نماد/.test(section))continue;
+  const m=/^- (.+?)\s+—\s+(.+)/.exec(line);if(!m)continue;
+  const gloss=partsOf(m[2],dirs[1]).map(x=>x.label).join('').replaceAll('**','');
+  const keys=partsOf(m[1],dirs[1]).filter(x=>x.path);
+  if(!keys.length)keys.push({label:m[1],path:''});
+  for(const key of keys)items.push({...key,word:compact(key.label),gloss,lex:section.startsWith('واژه')});
+ }
+ return items.sort((a,b)=>Number(b.lex)-Number(a.lex)||b.word.length-a.word.length)
+}
+function decorate(line,raw,items,signature){
+ const text=line.textContent,ranges=[];
+ function add(start,end,item){
+  if(start<0||ranges.some(r=>r.start<end&&start<r.end))return;
+  ranges.push({...item,start,end})
+ }
+ let pos=0;
+ for(const {label,path} of partsOf(raw,dirs[1]))if(path){
+  const i=text.indexOf(label,pos);if(i<0)continue;pos=i+label.length;
+  const item=items.find(x=>x.word===compact(label))||items.find(x=>x.path===path);
+  add(i,pos,{path,gloss:item?.gloss})
+ }
+ // Some archived verses are plain text; match their own annotated phrases, not a global dictionary.
+ const tokens=[...text.matchAll(/[\p{L}\p{M}\u200c]+/gu)];
+ for(const item of items){
+  if(!item.word)continue;
+  for(let i=0;i<tokens.length;i++){
+   let word='';
+   for(let j=i;j<tokens.length&&word.length<item.word.length;j++){
+    word+=compact(tokens[j][0]);if(word===item.word)add(tokens[i].index,tokens[j].index+tokens[j][0].length,item)
+   }
+  }
+ }
+ const sig=signature&&/(?<![\p{L}\p{M}])ح\p{M}*ا\p{M}*ف\p{M}*ظ\p{M}*[اش]?\p{M}*(?![\p{L}\p{M}])/u.exec(text);
+ if(sig&&!ranges.some(r=>r.start<=sig.index&&r.end>sig.index))add(sig.index,sig.index+sig[0].length,{path:dirs[2]+'/حافظ.md'});
+ line.replaceChildren();pos=0;
+ for(const r of ranges.sort((a,b)=>a.start-b.start)){
+  line.append(text.slice(pos,r.start));const label=text.slice(r.start,r.end),el=make(r.path?'a':'em',label);
+  if(r.path)el.href=route(r.path);else el.tabIndex=0;
+  if(sig&&sig.index>=r.start&&sig.index<r.end){
+   const mark=make('strong',sig[0]);mark.className='signature';mark.style.fontWeight='inherit';mark.dataset.before=text.slice(0,sig.index);
+   el.replaceChildren(text.slice(r.start,sig.index),mark,text.slice(sig.index+sig[0].length,r.end))
+  }
+  if(r.gloss){el.dataset.gloss=r.gloss;el.setAttribute('aria-description',r.gloss)}
+  line.append(el);pos=r.end
+ }
+ line.append(text.slice(pos))
+}
+const tip=$('tip'),verses=$('verses');let timer,held,origin;
+function dismiss(){clearTimeout(timer);tip.hidden=true;origin=null}
+function explain(el){
+ tip.replaceChildren(make('b',el.textContent+' — '),el.dataset.gloss);tip.hidden=false;
+ const rect=el.getBoundingClientRect();tip.style.left=Math.max(8,Math.min(innerWidth-tip.offsetWidth-8,rect.left+(rect.width-tip.offsetWidth)/2))+'px';
+ tip.style.top=Math.max(6,rect.top>tip.offsetHeight+12?rect.top-tip.offsetHeight-9:Math.min(innerHeight-tip.offsetHeight-8,rect.bottom+8))+'px'
+}
+const term=e=>e.target.closest('[data-gloss]');
+verses.onpointerover=e=>{const el=term(e);if(el&&e.pointerType==='mouse'){dismiss();timer=setTimeout(()=>explain(el),300)}};
+verses.onpointerout=e=>{if(e.pointerType==='mouse')dismiss()};
+document.addEventListener('pointerdown',e=>{dismiss();held=null;const el=term(e);if(!el||e.pointerType==='mouse')return;
+ origin=e;timer=setTimeout(()=>{held=el;explain(el)},450)
+});
+verses.onpointermove=e=>{if(origin&&Math.hypot(e.clientX-origin.clientX,e.clientY-origin.clientY)>10)dismiss()};
+document.addEventListener('pointerup',()=>{clearTimeout(timer);origin=null});
+verses.onpointercancel=dismiss;verses.oncontextmenu=e=>{if(term(e))e.preventDefault()};
+verses.onclick=e=>{if(held&&held.contains(e.target)){e.preventDefault();held=null}};
+verses.onfocusin=e=>{if(term(e)&&e.target.matches(':focus-visible'))explain(term(e))};verses.onfocusout=dismiss;
+addEventListener('scroll',dismiss);addEventListener('keydown',e=>{if(e.key==='Escape')dismiss()});
+function view(id,title){$('home').hidden=true;$('pages').hidden=false;$(id).hidden=false;document.title=title+' | حافظ'}
+async function indexData(name){return JSON.parse(await read(name+'.json'))}
+async function library(){
+ const section=sections[params.get('section')]?Number(params.get('section')):0;
+ view('library',sections[section]);const query=$('query');query.value=params.get('q')||'';
+ const update=()=>{const url=new URL(location.href);if(query.value)url.searchParams.set('q',query.value);else url.searchParams.delete('q');history.replaceState(null,'',url);
+ [...$('filters').children].forEach((a,i)=>a.href='?section='+i+(query.value?'&q='+encodeURIComponent(query.value):''))};
+ sections.forEach((name,i)=>{const a=make('a',name);if(i===section){a.className='active';a.setAttribute('aria-current','page')}$('filters').append(a)});update();
+ const catalog=await indexData('catalog');
+ const entries=catalog.map(([path,title],i)=>{const kind=dirs.indexOf(path.split('/')[0]),num=kind===1?parseInt(path.split('/')[1]):0;return {i,path,kind,num,title,key:compact(title)}}).filter(x=>!section||section===x.kind);
+ const collator=new Intl.Collator('fa');entries.sort((a,b)=>a.kind-b.kind||a.num-b.num||collator.compare(a.title,b.title));
+ let words,results,limit=80;
+ function paint(){
+  $('count').textContent=results.length?fa(results.length)+' نتیجه':'نتیجه‌ای پیدا نشد.';$('results').replaceChildren();
+  for(const x of results.slice(0,limit)){
+   const li=make('li',''),a=make('a',(x.num?fa(x.num)+'. ':'')+x.title);a.href=route(x.path);
+   if(!section)a.append(make('small',sections[x.kind]));li.append(a);$('results').append(li)
+  }
+  $('more').hidden=results.length<=limit
+ }
+ function filter(){
+  const q=normalize(query.value),terms=q.split(/\s+/),number=/^\d+$/.test(q);
+  results=[];const body=[],exact=[];
+  for(const x of entries){
+   if(number){if(x.num===Number(q))exact.push(x);continue}
+   if(!q)results.push(x);else if(x.key===compact(q))exact.push(x);else if(terms.every(t=>x.key.includes(t)))results.push(x);
+   else if(words&&terms.every(t=>words[x.i].includes(t)))body.push(x)
+  }
+  results=[...exact,...results,...body];paint();
+  if(q&&!number&&!words)$('count').textContent='در حال جست‌وجو در متن…'
+ }
+ $('more').onclick=()=>{limit+=80;paint()};let loading=false;
+ async function search(){update();filter();if(!loading&&!words&&query.value.trim()&&!/^\d+$/.test(normalize(query.value))){
+  loading=true;try{words=(await indexData('words')).map(normalize);filter()}catch{$('count').textContent='جست‌وجو فقط در عنوان‌ها انجام شد.'}finally{loading=false}
+ }}
+ query.oninput=()=>{limit=80;search()};search()
+}
+async function entry(path){
+ if(!path||!dirs.slice(2).includes(path.split('/')[0])||resolveNote(path,'')!==path||path.startsWith('01-'))throw Error();
+ const [dir,file]=path.split('/'),title=file.slice(0,-3),kind=dirs.indexOf(dir);
+ view('entry',title);$('category').textContent=sections[kind];$('category').href='?section='+kind;$('heading').textContent=title;
+ const md=await read(dir+'/'+encodeURIComponent(file));renderBody(md.replace(/^---[\s\S]*?\n---\s*/,'').replace(/^# .+$/m,''),$('bodyText'),dir);validateLinks($('bodyText'))
+}
+function info(version){
+ const title=version?'نسخهٔ ۲٫۰':'دربارهٔ این مجموعه';view('entry',title);$('heading').textContent=title;
+ renderBody(version?`## تازه‌های این نسخه
+- انتخاب غزل از روی شماره و مصراع نخست، در کنار فال تصادفی
+- فهرست شخصیت‌ها، مضامین، نمادها، واژه‌نامه و سبک‌شناسی
+- جست‌وجو در نام و متن مدخل‌ها، در یک بخش یا کل مجموعه
+- نمایش معنی در خود شعر با نگه‌داشتن انگشت یا مکث نشانگر
+- رفت‌وبرگشت میان شعر، شرح و مدخل‌های مرتبط
+- صفحهٔ معرفی مجموعه و تاریخچهٔ تغییرات
+## نسخهٔ نخست
+فال، خواندن شعر به خط نستعلیق، شرح، اشتراک و دریافت تصویر یا PDF.`:`این مجموعه را برای خواندن غزل‌های حافظ و دنبال کردن پیوند میان آن‌ها ساخته‌ایم. می‌توانید فال بگیرید یا از فهرست، غزلی را با شماره و مصراع نخستش پیدا کنید. فال از میان غزل‌های ثبت‌شده انتخاب می‌شود. مجموعه هنوز در حال تکمیل است.
+## از شعر تا شرح
+متن غزل‌ها را از گنجور گرفته‌ایم و نشانی هر غزل را در پایان شرح آورده‌ایم. در شرح، معنی کلی، حرکت شعر، موسیقی، واژه‌ها و خوانش‌های انسانی و عرفانی را بررسی کرده‌ایم. این خوانش‌ها با کمک هوش مصنوعی تهیه شده‌اند و تفسیرهایی پیشنهادی‌اند، نه تنها معنای ممکن شعر.
+## از یک واژه تا غزل‌های دیگر
+برای واژه‌ها، شخصیت‌ها، مضمون‌ها، نمادها و شگردهای ادبی مدخل‌های جداگانه ساخته‌ایم. مثلاً در [غزل نخست](01-Ghazals/1.md) از «[ساقی](02-Characters/ساقی.md)» می‌توانید به نقش او در شعر و از آنجا به غزل‌های دیگری برسید که در آن‌ها حضور دارد.
+برای دیدن معنی ثبت‌شده در همان غزل، انگشتتان را روی واژه نگه دارید یا نشانگر را روی آن مکث دهید. لمس کوتاه یا کلیک روی پیوند، مدخل را باز می‌کند.`, $('bodyText'),'')
+}
+
 function commentary(md){
  const parts=md.replace(/\r/g,'').split(/^##[ \t]+متن غزل[ \t]*$/m);
  const extra=parts[0].match(/^## [\s\S]*/m)?.[0].replace(/^>.*$/gm,'')||'';
  const body=((parts[1].match(/^#{1,6} [\s\S]*/m)?.[0]||'')+'\n'+extra).replace(/<!--[\s\S]*?-->/g,'');
- const box=$('notes');box.replaceChildren();let group;
+ const box=$('notes');renderBody(body,box,dirs[1]);
+ const src=parts[0].match(/https:\/\/ganjoor\.net\/hafez\/ghazal\/sh\d+/);
+ if(src){const a=document.createElement('a');a.href=src[0];a.target='_blank';a.rel='noopener noreferrer';a.textContent='متن غزل در گنجور ↗';box.append(a)}
+ if(!box.childNodes.length)box.textContent='برای این غزل هنوز شرحی ثبت نشده است.';
+}
+function renderBody(body,box,dir){
+ box.replaceChildren();let group;
  for(let line of body.split('\n')){
   line=line.trim();if(!line)continue;
   const tag=/^##? /.test(line)?'h3':/^###/.test(line)?'h4':line.startsWith('- ')?'li':line.startsWith('>')?'blockquote':'p';
-  const text=line.replace(/^(?:#+ |(?:- )+|> *)/,'').replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/\[\[([^\]]+)\]\]/g,(_,s)=>s.split('|').pop().split('/').pop()).trim();
+  const text=line.replace(/^(?:#+ |(?:- )+|> *)/,'').trim();
   if(!text)continue;
   const node=document.createElement(tag);
-  text.split('**').forEach((s,i)=>{if(i%2){const b=document.createElement('strong');b.textContent=s;node.append(b)}else node.append(s)});
+  text.split('**').forEach((s,i)=>{if(i%2){const b=document.createElement('strong');inline(b,s,dir);node.append(b)}else inline(node,s,dir)});
   if(tag==='li'){
    if(!group||group.tagName!=='UL'){group=document.createElement('ul');box.append(group)}group.append(node)
   }else{box.append(node);group=null}
  }
- const src=parts[0].match(/https:\/\/ganjoor\.net\/hafez\/ghazal\/sh\d+/);
- if(src){const a=document.createElement('a');a.href=src[0];a.target='_blank';a.rel='noopener noreferrer';a.textContent='متن غزل در گنجور ↗';box.append(a)}
- if(!box.childNodes.length)box.textContent='برای این غزل هنوز شرحی ثبت نشده است.';
 }
 function showNotes(open){$('notes').hidden=!open;$('toggle').setAttribute('aria-expanded',String(open))}
 $('toggle').onclick=()=>{showNotes($('notes').hidden);if(!$('notes').hidden)$('toggle').scrollIntoView({block:'center'})};
@@ -261,7 +463,7 @@ async function poemCanvas(){
   const mark=el.querySelector('.signature');
   if(mark){
    // Keep the full RTL run shaped; change ink only across the signature.
-   const before=mark.previousSibling.textContent;
+   const before=mark.dataset.before;
    const right=m.width/2-c.measureText(before).width;
    const left=m.width/2-c.measureText(before+mark.textContent).width;
    const ink=c.createLinearGradient(left,0,right,0),ruby=getComputedStyle(mark).color;
@@ -373,7 +575,7 @@ function correctDots(line,em){
  const ruby=mark&&getComputedStyle(mark).color;
  ctx.fillStyle=css.color;
  if(mark){
-  const before=mark.previousSibling.textContent;
+  const before=mark.dataset.before;
   const right=pad+m.width-ctx.measureText(before).width;
   const left=pad+m.width-ctx.measureText(before+mark.textContent).width;
   ctx.fillText(before,right,base);
@@ -383,7 +585,7 @@ function correctDots(line,em){
  for(const hit of matches){
   const x=pad+m.width-ctx.measureText(str.slice(0,hit.index+hit[0].length)).width;
   const [start,bottom]=hit[0].endsWith('ش')?[1900,2090]:hit[0].endsWith('ا')?[800,1420]:[650,1408];
-  ctx.save();ctx.fillStyle=mark&&hit.index===mark.previousSibling.textContent.length?ruby:css.color;ctx.translate(x,base);ctx.scale(size/2048,-size/2048);
+  ctx.save();ctx.fillStyle=mark&&hit.index===mark.dataset.before.length?ruby:css.color;ctx.translate(x,base);ctx.scale(size/2048,-size/2048);
   ctx.clearRect(start-35,bottom,660,640);
   for(const dx of [0,455]){
    ctx.beginPath();ctx.moveTo(start+dx+130,bottom+545);ctx.lineTo(start+dx+318,bottom+370);
@@ -407,19 +609,19 @@ async function draw(preferred){
 
  const buttons=document.querySelectorAll('button');buttons.forEach(b=>b.disabled=true);
  try{
- let names;try{names=await list();if(!names.length)throw Error()}catch{askFolder();if(local&&navigator.userActivation?.isActive)await pick();return}if(preferred){const exact=names.find(n=>parseInt(n,10)===preferred);if(exact)names=[exact]}else if(names.length>1)names=names.filter(n=>n!==last);
+ let names;try{names=await list();if(!names.length)throw Error()}catch{askFolder();if(local&&navigator.userActivation?.isActive)await pick();return}if(preferred){const exact=names.find(n=>parseInt(n,10)===preferred);if(exact)names=[exact];else{$('error').textContent='این غزل هنوز در مجموعه نیست.';return}}else if(names.length>1)names=names.filter(n=>n!==last);
  if(!names.length)throw Error();const name=names[Math.floor(Math.random()*names.length)];
  const md=folder?await (await (await folder.getFileHandle(name)).getFile()).text():selected?await selected.get(name).text():await read('01-Ghazals/'+name);
  const lines=parse(md), frag=document.createDocumentFragment();showNotes(false);commentary(md);
- for(let i=0;i<lines.length;i+=2){const p=document.createElement('p');for(const l of lines.slice(i,i+2)){const span=document.createElement('span');span.textContent=l;p.append(span)}p.style.animationDelay=Math.min(i*45,500)+'ms';frag.append(p)}
- for(const line of frag.lastElementChild.children){
-  const s=line.textContent,match=/(?:^|[^\p{L}\p{M}])(ح\p{M}*ا\p{M}*ف\p{M}*ظ\p{M}*[اش]?\p{M}*)(?![\p{L}\p{M}])/u.exec(s);
-  if(!match)continue;
-  const end=match.index+match[0].length,mark=document.createElement('strong');
-  mark.className='signature';mark.style.fontWeight='inherit';mark.textContent=match[1];
-  line.replaceChildren(s.slice(0,end-match[1].length),mark,s.slice(end));
+ const items=glossary(md),raw=md.replace(/\r/g,'').split(/^##[ \t]+متن غزل[ \t]*$/m)[1].split(/^#{1,6}\s/m)[0].split('\n').map(x=>x.trim()).filter(Boolean);
+ for(let i=0;i<lines.length;i+=2){
+  const p=document.createElement('p');
+  for(let j=i;j<i+2;j++){
+   const span=make('span',lines[j]);decorate(span,raw[j],items,i===lines.length-2);p.append(span)
+  }
+  p.style.animationDelay=Math.min(i*45,500)+'ms';frag.append(p)
  }
- last=name;$('verses').replaceChildren(frag);$('title').textContent='غزل شمارهٔ '+parseInt(name).toLocaleString('fa-IR');setGhazalUrl();document.title=$('title').textContent+' | فال حافظ';$('home').hidden=true;$('reading').hidden=false;fitVerses();document.fonts.ready.then(fitVerses);scrollTo(0,0);$('title').focus({preventScroll:true});
+ dismiss();last=name;$('verses').replaceChildren(frag);validateLinks($('reading'));$('title').textContent='غزل شمارهٔ '+parseInt(name).toLocaleString('fa-IR');setGhazalUrl();document.title=$('title').textContent+' | فال حافظ';$('home').hidden=true;$('reading').hidden=false;fitVerses();document.fonts.ready.then(fitVerses);scrollTo(0,0);$('title').focus({preventScroll:true});
  }catch(e){askFolder()}
  finally{buttons.forEach(b=>b.disabled=false)}
 }
@@ -427,6 +629,14 @@ $('files').onchange=e=>{selected=new Map([...e.target.files].filter(f=>valid(f.n
 const drawButton=$('draw');
 drawButton.addEventListener('pointerdown',e=>{if(e.isPrimary && e.button===0) drawButton.classList.add('pressed')});
 for(const type of ['pointerup','pointercancel','pointerleave','lostpointercapture']) drawButton.addEventListener(type,()=>drawButton.classList.remove('pressed'));
-$('draw').onclick=$('again').onclick=()=>draw();$('share').onclick=share;$('back').onclick=()=>{const url=new URL(location.href);url.searchParams.delete('ghazal');history.replaceState(null,'',url);document.title='فال حافظ';$('error').textContent='';$('reading').hidden=true;$('home').hidden=false;scrollTo(0,0);$('draw').focus()};
-const requested=Number(new URL(location.href).searchParams.get('ghazal'));if(Number.isInteger(requested)&&requested>0)draw(requested);
+$('draw').onclick=$('again').onclick=()=>draw();$('share').onclick=share;$('back').onclick=()=>{if(document.referrer.startsWith(location.origin+location.pathname+'?'))history.back();else location.href='?'};
+async function openPage(){
+ try{
+  if(params.has('section'))await library();
+  else if(params.has('entry'))await entry(params.get('entry'));
+  else if(params.has('about')||params.has('version'))info(params.has('version'));
+  else if(Number(params.get('ghazal'))>0)await draw(Number(params.get('ghazal')))
+ }catch(e){$('error').textContent='این صفحه در دسترس نیست. از فهرست، مدخل دیگری را انتخاب کنید.'}
+}
+openPage();
 </script></html>

@@ -49,6 +49,7 @@ jobs:
           (output / 'index.html').write_text('\n'.join(links), encoding='utf-8')
           print('Ghazals:', len(links)-1)
           PY
+          python3 scripts/reader_index.py _site
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
