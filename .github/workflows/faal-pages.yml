@@ -35,7 +35,7 @@ jobs:
           <link rel="apple-touch-icon" href="./hafezieh-192.png">
           <link rel="icon" href="./hafezieh-192.png">
           <meta name="mobile-web-app-capable" content="yes">
-          <meta name="apple-mobile-web-app-title" content="فال حافظ">'''
+          <meta name="apple-mobile-web-app-title" content="گنجنامه حافظ">'''
           for page in ('index.html', 'faal.html'):
               (output.parent / page).write_text(html.replace('</title>', '</title>\n' + tags, 1), encoding='utf-8')
           links = ['<!doctype html><meta charset="utf-8"><title>Ghazals</title>']
