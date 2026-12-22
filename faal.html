@@ -188,10 +188,33 @@ nav a,footer a{color:var(--gold);text-decoration:none;padding:5px 0}nav a:hover,
 <path stroke="#ffe1a3" stroke-width="2" d="M0 23V15"/><circle cy="16" r="2.5" fill="#ffe1a3"/>
 </g></svg>
 <svg viewBox="0 0 1400 300" preserveAspectRatio="none"><path fill="#061f28" d="M0 225Q400 290 700 279Q1100 287 1400 225V300H0"/></svg></svg></div>
-<main><section id="home"><nav><a href="?">خانه</a><a href="?section=0">دانشنامه</a><a href="?section=1">غزلیات</a><a href="?about">درباره</a><a href="?version">نسخه</a></nav><h1>گنجنامه حافظ</h1><button id="draw"><svg id="lace" aria-hidden="true" viewBox="-120 -120 240 240" fill="none" stroke="#edc17e" stroke-width=".9"></svg><span>فال</span></button><p id="hint">ای حافظ شیرازی، تو کاشف هر رازی</p>
+<style>
+main nav{gap:clamp(3px,1.6vw,21px);font-size:clamp(12px,3.4vw,16px);flex-wrap:wrap}main nav a{padding:4px clamp(2px,.8vw,9px)}
+@media(max-width:360px){main nav{font-size:11px;gap:2px}}
+#network{margin:0 auto 60px;width:min(1100px,96%);font:15px/1.9 Vazirmatn,Tahoma,sans-serif}
+#network h2{font:500 22px/1.8 Vazirmatn;color:#ffe1a3;margin:4px auto 10px}
+#kinds,#graphTools,#hits,#nodeInfo{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin:9px auto}
+#network button,#nodeInfo a{font:inherit;font-size:14px;padding:5px 11px;color:#ffeaca;border:1px solid #b89b6a8a;border-radius:22px;background:#0a303c;text-decoration:none}
+#kinds button:before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--dot);margin-left:6px}
+#network button[aria-pressed=true],#network button:hover,#nodeInfo a{background:#f1cc87;color:#102b35}#network button[aria-pressed=true]:before{box-shadow:0 0 0 1px #554534}
+#graphTools{flex-wrap:nowrap}#findNode{font:inherit;background:#061e2aeb;min-width:0;max-width:380px;flex:1;color:#ffedc8;border:1px solid #b89b6a9c;border-radius:24px;padding:5px 14px;outline-color:#edc17e}#findNode::placeholder{color:#b8cecd}
+#mapView{display:block;width:100%;height:clamp(320px,54svh,690px);touch-action:none;background:radial-gradient(ellipse at center,#114247eb,#041527f2);border-radius:18px;box-shadow:inset 0 0 0 1px #dbb87177;cursor:grab}
+#stats{color:#ebc583;margin-top:8px}#nodeInfo{background:#051d2bf2;padding:9px;border-radius:16px;max-height:32svh;overflow:auto}#nodeInfo strong{width:100%}
+@media(max-width:530px){#network button{font-size:12px;padding:5px 8px}#kinds{gap:4px}#network h2{font-size:19px}}
+</style>
+<main><section id="home"><nav><a href="?">خانه</a><a href="?section=0">دانشنامه</a><a href="?section=1">غزلیات</a><a href="?graph">گراف ارتباطات</a><a href="?about">درباره</a><a href="?version">نسخه</a></nav><h1>گنجنامه حافظ</h1><button id="draw"><svg id="lace" aria-hidden="true" viewBox="-120 -120 240 240" fill="none" stroke="#edc17e" stroke-width=".9"></svg><span>فال</span></button><p id="hint">ای حافظ شیرازی، تو کاشف هر رازی</p>
 <p id="credit">ساخته شده با ❤️ توسط <strong>مَهراد</strong></p></section>
 <section hidden id="reading"><article><h2 tabindex="-1" id="title"></h2><div id="verses"></div><button id="toggle" aria-expanded="false" aria-controls="notes">شرح</button><section id="notes" hidden></section></article><footer><button id="again">فال دیگر</button><button id="share">اشتراک</button><button id="download" aria-haspopup="dialog">دریافت</button><a id="homeLink" href="?">خانه</a><button id="back" hidden>بازگشت</button></footer></section>
-<section id="pages" hidden><nav><a href="?">خانه</a><a href="?section=0">دانشنامه</a><a href="?section=1">غزلیات</a><a href="?about">درباره</a><a href="?version">نسخه</a></nav>
+<section id="pages" hidden><nav><a href="?">خانه</a><a href="?section=0">دانشنامه</a><a href="?section=1">غزلیات</a><a href="?graph">گراف ارتباطات</a><a href="?about">درباره</a><a href="?version">نسخه</a></nav>
+<section id="network" hidden>
+<h2>گراف ارتباطات</h2>
+<div id="kinds" aria-label="فیلتر گراف"></div>
+<div id="graphTools"><input type="search" id="findNode" placeholder="نام مدخل یا شمارهٔ غزل…" aria-label="یافتن گره"><button id="plus" aria-label="بزرگ‌نمایی">＋</button><button id="minus" aria-label="کوچک‌نمایی">−</button><button id="fit">نمای کلی</button></div>
+<div id="hits"></div>
+<canvas id="mapView" tabindex="0" aria-label="گراف ارتباطات؛ برای انتخاب با صفحه‌کلید، نام مدخل را وارد کنید."></canvas>
+<div id="stats" role="status">در حال دریافت پیوندها…</div>
+<div id="nodeInfo">روی یک نقطه بزنید تا پیوندهایش را ببینید.</div>
+</section>
 <article id="library" hidden><h2>فهرست</h2><input type="search" id="query" placeholder="شمارهٔ غزل، واژه یا عبارت…" aria-label="شمارهٔ غزل یا عبارت در بخش انتخابی"><div id="filters"></div><p id="count" role="status">در حال دریافت فهرست…</p><ul id="results"></ul><button id="more" hidden>نمایش بیشتر</button></article>
 <article id="entry" hidden><a id="category"></a><h2 id="heading"></h2><div id="bodyText"></div></article></section></main><aside role="tooltip" id="tip" hidden></aside>
 <div role="alert" id="error"></div><input hidden type="file" webkitdirectory multiple id="files">
@@ -386,20 +409,24 @@ async function entry(path){
  view('entry',title);$('category').textContent=sections[kind];$('category').href='?section='+kind;$('heading').textContent=title;
  const md=await read(dir+'/'+encodeURIComponent(file));renderBody(md.replace(/^---[\s\S]*?\n---\s*/,'').replace(/^# .+$/m,''),$('bodyText'),dir);validateLinks($('bodyText'))
 }
-function info(version){
- const title=version?'نسخهٔ ۲٫۱':'دربارهٔ این مجموعه';view('entry',title);$('heading').textContent=title;
- renderBody(version?`## تازه‌های این نسخه
+async function info(version){
+ const number=version?await indexData('version'):'';
+ const title=version?'نسخهٔ '+number:'دربارهٔ این مجموعه';view('entry',title);$('heading').textContent=title;
+ renderBody(version?`## نسخهٔ 2.2.0
+- گراف ارتباطات با فیلتر، بزرگ‌نمایی و دسترسی مستقیم به غزل و مدخل
+- شمارهٔ سه‌بخشی نسخه؛ از راست به چپ: اصلاح جزئی، انتشار شبانه یا قابلیت تازه، تغییر اساسی یا آغاز دور تازهٔ خواندن دیوان
+## نسخهٔ 2.1.0
 - نام تازهٔ «گنجنامه حافظ» و نوار ساده‌تر
 - بازخورد طلایی هنگام انتخاب
 - تشخیص صورت‌های پسونددار واژه‌ها، مانند «تفقدی» در غزل چهارم
-## نسخهٔ ۲٫۰
+## نسخهٔ 2.0.0
 - انتخاب غزل از روی شماره و مصراع نخست، در کنار فال تصادفی
 - فهرست شخصیت‌ها، مضامین، نمادها، واژه‌نامه و سبک‌شناسی
 - یافتن واژه‌ها در نام و متن مدخل‌ها، در یک بخش یا کل مجموعه
 - نمایش معنی در خود شعر با نگه‌داشتن انگشت یا مکث نشانگر
 - رفت‌وبرگشت میان شعر، شرح و مدخل‌های مرتبط
 - صفحهٔ معرفی مجموعه و تاریخچهٔ تغییرات
-## نسخهٔ نخست
+## نسخهٔ 1.0.0
 فال، خواندن شعر به خط نستعلیق، شرح، اشتراک و دریافت تصویر یا PDF.`:`این مجموعه را برای خواندن غزلیاتی حافظ و دنبال کردن پیوند میان آن‌ها ساخته‌ایم. می‌توانید فال بگیرید یا از فهرست، غزلی را با شماره و مصراع نخستش پیدا کنید. فال از میان غزلیاتی ثبت‌شده انتخاب می‌شود. مجموعه هنوز در حال تکمیل است.
 ## از شعر تا شرح
 متن غزلیات را از گنجور گرفته‌ایم و نشانی هر غزل را در پایان شرح آورده‌ایم. در شرح، معنی کلی، حرکت شعر، موسیقی، واژه‌ها و خوانش‌های انسانی و عرفانی را بررسی کرده‌ایم. این خوانش‌ها با کمک هوش مصنوعی تهیه شده‌اند و تفسیرهایی پیشنهادی‌اند، نه تنها معنای ممکن شعر.
@@ -667,11 +694,117 @@ const drawButton=$('draw');
 drawButton.addEventListener('pointerdown',e=>{if(e.isPrimary && e.button===0) drawButton.classList.add('pressed')});
 for(const type of ['pointerup','pointercancel','pointerleave','lostpointercapture']) drawButton.addEventListener(type,()=>drawButton.classList.remove('pressed'));
 $('draw').onclick=$('again').onclick=()=>draw();$('share').onclick=share;$('back').onclick=()=>{if(hasPreviousPage())history.back();else location.href='?section=1'};
+async function showGraph(){
+ view('network','گراف ارتباطات');
+ const {nodes,edges}=await indexData('graph');
+ const colors=['#efce90','#ffd183','#68e1cf','#ceb0ff','#f69f84','#9ecafb','#c0dd8e'];
+ const kinds=['بدون فیلتر','فقط غزلیات','فقط اشخاص','فقط مضامین','فقط نمادها','فقط واژگان','فقط سبک‌ها'];
+ const canvas=$('mapView'),ctx=canvas.getContext('2d'),input=$('findNode'),panel=$('nodeInfo');
+ const all=nodes.map(([path,title],i)=>{
+  const kind=dirs.indexOf(path.split('/')[0]),number=kind===1?parseInt(path.split('/')[1]):0;
+  const name=number?'غزل '+fa(number):title;
+  return {i,path,title,name,number,key:compact(name+title),kind,color:colors[kind],links:new Set()}
+ });
+ let visible=[],pairs=[],chosen=null,hover=null,W,H,scale=1,dx=0,dy=0,frame;
+ function button(label,fn){const b=make('button',label);b.onclick=fn;return b}
+ function pickButton(n){return button(n.name+' · '+sections[n.kind],()=>select(n,true))}
+ function select(n,center=false){
+  chosen=n;hover=null;panel.replaceChildren();panel.scrollTop=0;
+  if(!n){panel.textContent='روی یک نقطه بزنید تا پیوندهایش را ببینید.';paint();return}
+  if(center){scale=Math.max(scale,2);dx=-n.x*scale;dy=-n.y*scale}
+  const a=make('a',n.number?'خواندن غزل':'خواندن مدخل');a.href=route(n.path);
+  panel.append(make('strong',n.name+' · '+sections[n.kind]+(n.number?' — '+n.title:'')+' · '+fa(n.links.size)+' پیوند'),a,button('بستن',()=>select(null)));
+  const related=[...n.links].sort((a,b)=>a.kind-b.kind||a.number-b.number||a.name.localeCompare(b.name,'fa'));
+  for(const x of related)panel.append(pickButton(x));
+  $('hits').replaceChildren();paint()
+ }
+ function filter(k){
+  [...$('kinds').children].forEach((b,i)=>b.setAttribute('aria-pressed',k===i));
+  visible=all.filter(n=>!k||n.kind===k);pairs=[];
+  for(const n of all)n.links.clear();
+  for(const [i,j] of edges){const a=all[i],b=all[j];if(k&&(a.kind!==k||b.kind!==k))continue;
+   a.links.add(b);b.links.add(a);pairs.push([a,b])
+  }
+  visible.sort((a,b)=>b.links.size-a.links.size||a.i-b.i);
+  $('stats').textContent=fa(visible.length)+' گره  ·  '+fa(pairs.length)+' پیوند';
+  input.value='';$('hits').replaceChildren();layout();reset()
+ }
+ // Deterministic spring layout: local repulsion in spatial buckets, attraction along actual links.
+ function layout(){
+  visible.forEach((n,i)=>{const r=Math.sqrt(i)*12;n.x=r*Math.cos(i*2.4);n.y=r*Math.sin(i*2.4)});
+  for(let step=0;step<45;step++){
+   const grid=new Map();
+   for(const n of visible){n.fx=-.009*n.x;n.fy=-.009*n.y;
+    const key=Math.floor(n.x/22)+Math.floor(n.y/22)*4096;
+    for(let y=-1;y<=1;y++)for(let x=-1;x<=1;x++){
+     const near=grid.get(key+y*4096+x);if(!near)continue;
+     for(const m of near){const u=n.x-m.x,v=n.y-m.y,r=Math.hypot(u,v);if(r>=22)continue;
+      const f=.28*(22-r)/(r||1);n.fx+=u*f;n.fy+=v*f;m.fx-=u*f;m.fy-=v*f}
+    }
+    if(!grid.has(key))grid.set(key,[]);grid.get(key).push(n)
+   }
+   for(const [a,b] of pairs){const u=(a.x-b.x)*.037,v=(a.y-b.y)*.037;
+    a.fx-=u/a.links.size;a.fy-=v/a.links.size;b.fx+=u/b.links.size;b.fy+=v/b.links.size}
+   for(const n of visible){n.x+=n.fx;n.y+=n.fy}
+  }
+  const r=Math.max(1,...visible.map(n=>Math.hypot(n.x,n.y)));
+  for(const n of visible){n.x/=r;n.y/=r}
+ }
+ function paint(){if(!frame)frame=requestAnimationFrame(drawMap)}
+ function drawMap(){
+  frame=0;ctx.clearRect(0,0,W,H);const active=hover||chosen;
+  for(const n of visible){n.u=W/2+(n.x*scale+dx)*W*.46;n.v=H/2+(n.y*scale+dy)*H*.45;
+   n.r=Math.min(10,(visible.length>600?1.4:2.6)+Math.log1p(n.links.size)*.62+Math.log2(scale)*.65)}
+  ctx.lineWidth=.7;ctx.strokeStyle=active?'#95b8ad14':pairs.length>2000?'#97c5bd2a':'#9bc8bd60';
+  ctx.beginPath();for(const [a,b] of pairs){ctx.moveTo(a.u,a.v);ctx.lineTo(b.u,b.v)}ctx.stroke();
+  if(active){ctx.strokeStyle='#ffcd78bd';ctx.lineWidth=1.15;ctx.beginPath();for(const n of active.links){ctx.moveTo(active.u,active.v);ctx.lineTo(n.u,n.v)}ctx.stroke()}
+  for(let i=visible.length-1;i>=0;i--){const n=visible[i];ctx.fillStyle=n.color;ctx.globalAlpha=active&&n!==active&&!active.links.has(n)?.17:.96;
+   ctx.beginPath();ctx.arc(n.u,n.v,n.r,0,Math.PI*2);ctx.fill()}
+  ctx.globalAlpha=1;
+  if(active){ctx.strokeStyle='#fff1c3';ctx.lineWidth=2;ctx.beginPath();ctx.arc(active.u,active.v,active.r+4,0,Math.PI*2);ctx.stroke()}
+  ctx.font='13px Vazirmatn, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineWidth=4;ctx.lineJoin='round';ctx.strokeStyle='#061f2b';
+  const labels=[];
+  for(const n of active?[active,...active.links]:visible){
+   if(n.u<0||n.u>W||n.v<0||n.v>H)continue;
+   const w=ctx.measureText(n.name).width/2+5,x=Math.max(w,Math.min(W-w,n.u)),y=n.v<26?n.v+18:n.v-16;
+   if(labels.some(l=>Math.abs(l.y-y)<22&&Math.abs(l.x-x)<w+l.w))continue;
+   labels.push({x,y,w});ctx.fillStyle=n===active?'#fff6d0':n.color;ctx.strokeText(n.name,x,y);ctx.fillText(n.name,x,y);
+   if(labels.length>=Math.min(80,Math.ceil(W/64*scale)))break
+  }
+ }
+ function resize(){W=canvas.clientWidth;H=canvas.clientHeight;const ratio=Math.min(devicePixelRatio,2);canvas.width=W*ratio;canvas.height=H*ratio;ctx.setTransform(ratio,0,0,ratio,0,0);paint()}
+ function reset(){dx=dy=0;scale=1;select(null)}
+ function zoom(f,x=W/2,y=H/2){const next=Math.min(18,Math.max(.75,scale*f));f=next/scale;dx=dx*f+(1-f)*(x-W/2)/(.46*W);dy=dy*f+(1-f)*(y-H/2)/(.45*H);scale=next;paint()}
+ function hit(x,y){let best=null,r=14;for(const n of visible){const d=Math.hypot(x-n.u,y-n.v);if(d<r){best=n;r=d}}return best}
+ const points=new Map();let start;
+ canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);points.set(e.pointerId,[e.offsetX,e.offsetY]);start=points.size===1?[e.offsetX,e.offsetY]:null};
+ canvas.onpointermove=e=>{
+  const x=e.offsetX,y=e.offsetY,prev=points.get(e.pointerId);
+  if(!prev){hover=hit(x,y);canvas.style.cursor=hover?'pointer':'grab';paint();return}
+  const other=[...points.values()].find(p=>p!==prev);
+  if(other){const dist=(u,v)=>Math.hypot(u-other[0],v-other[1]);zoom(dist(x,y)/Math.max(1,dist(...prev)),(x+other[0])/2,(y+other[1])/2)}
+  else{if(start&&Math.hypot(x-start[0],y-start[1])>5)start=null;dx+=(x-prev[0])/(W*.46);dy+=(y-prev[1])/(H*.45);hover=null;paint()}
+  points.set(e.pointerId,[x,y])
+ };
+ canvas.onpointerup=e=>{points.delete(e.pointerId);if(start)select(hit(e.offsetX,e.offsetY));start=null};
+ canvas.onpointercancel=e=>{points.delete(e.pointerId);start=null};canvas.onpointerleave=()=>{hover=null;paint()};
+ canvas.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.002),e.offsetX,e.offsetY)},{passive:false});
+ $('plus').onclick=()=>zoom(1.45);$('minus').onclick=()=>zoom(1/1.45);$('fit').onclick=reset;
+ input.oninput=()=>{const q=compact(input.value),hits=$('hits');hits.replaceChildren();if(!q)return;
+  const results=visible.filter(n=>/^\d+$/.test(q)?n.number===Number(q):n.key.includes(q)).sort((a,b)=>Number(compact(b.name)===q)-Number(compact(a.name)===q));
+  for(const n of results.slice(0,10))hits.append(pickButton(n));if(!results.length)hits.textContent='نتیجه‌ای پیدا نشد.'
+ };
+ input.onkeydown=e=>{if(e.key==='Enter')$('hits').querySelector('button')?.click()};
+ kinds.forEach((label,k)=>{const b=button(label,()=>filter(k));b.style.setProperty('--dot',colors[k]);$('kinds').append(b)});
+ resize();filter(0);new ResizeObserver(resize).observe(canvas);document.fonts.ready.then(paint)
+}
+
 async function openPage(){
  try{
-  if(params.has('section'))await library();
+  if(params.has('graph'))await showGraph();
+  else if(params.has('section'))await library();
   else if(params.has('entry'))await entry(params.get('entry'));
-  else if(params.has('about')||params.has('version'))info(params.has('version'));
+  else if(params.has('about')||params.has('version'))await info(params.has('version'));
   else if(Number(params.get('ghazal'))>0)await draw(Number(params.get('ghazal')))
  }catch(e){$('error').textContent='این صفحه در دسترس نیست. از فهرست، مدخل دیگری را انتخاب کنید.'}
 }
