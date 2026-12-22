@@ -137,9 +137,8 @@ nav{gap:clamp(4px,2.3vw,24px)}nav a{padding:5px clamp(4px,1vw,10px);border-radiu
 :where(a,button,input,[tabindex]){-webkit-tap-highlight-color:transparent}
 ::selection{background:#f6cf7a;color:#103739}
 #query{outline-color:#c28c34;caret-color:#9e6818;accent-color:#bc8732}
-:is(a,button,[tabindex]):focus-visible{outline:2px solid #d7a549;outline-offset:3px;border-radius:12px}
-#verses [data-gloss]{position:relative}
-#verses [data-gloss]::after{content:'';position:absolute;pointer-events:none;left:50%;top:calc(50% + .93em);width:.48em;height:max(2px,.095em);transform:translateX(-50%);border-radius:100%;background:#bc8429}
+:is(a,button,[tabindex="0"]):focus-visible{outline:2px solid #d7a549;outline-offset:3px;border-radius:12px}
+#title:focus{outline:none;box-shadow:none}
 :is(a,button,[data-gloss]):is(:active,.goldPress){background:linear-gradient(145deg,#fff0b8,#e5b55f 73%,#bc8438)!important;color:#073439!important;border-radius:14px;transition:none;box-shadow:0 0 10px #ecbf6855}
 #verses :is(a,em):is(:active,.goldPress){background:#f1ca78aa!important;border-radius:6px}
 </style>
@@ -191,7 +190,7 @@ nav a,footer a{color:var(--gold);text-decoration:none;padding:5px 0}nav a:hover,
 <svg viewBox="0 0 1400 300" preserveAspectRatio="none"><path fill="#061f28" d="M0 225Q400 290 700 279Q1100 287 1400 225V300H0"/></svg></svg></div>
 <main><section id="home"><nav><a href="?">خانه</a><a href="?section=0">دانشنامه</a><a href="?section=1">غزلیات</a><a href="?about">درباره</a><a href="?version">نسخه</a></nav><h1>گنجنامه حافظ</h1><button id="draw"><svg id="lace" aria-hidden="true" viewBox="-120 -120 240 240" fill="none" stroke="#edc17e" stroke-width=".9"></svg><span>فال</span></button><p id="hint">ای حافظ شیرازی، تو کاشف هر رازی</p>
 <p id="credit">ساخته شده با ❤️ توسط <strong>مَهراد</strong></p></section>
-<section hidden id="reading"><article><h2 tabindex="-1" id="title"></h2><div id="verses"></div><button id="toggle" aria-expanded="false" aria-controls="notes">شرح</button><section id="notes" hidden></section></article><footer><button id="again">فال دیگر</button><button id="share">اشتراک</button><button id="download" aria-haspopup="dialog">دریافت</button><a href="?section=0">فهرست</a><button id="back">بازگشت</button></footer></section>
+<section hidden id="reading"><article><h2 tabindex="-1" id="title"></h2><div id="verses"></div><button id="toggle" aria-expanded="false" aria-controls="notes">شرح</button><section id="notes" hidden></section></article><footer><button id="again">فال دیگر</button><button id="share">اشتراک</button><button id="download" aria-haspopup="dialog">دریافت</button><a id="homeLink" href="?">خانه</a><button id="back" hidden>بازگشت</button></footer></section>
 <section id="pages" hidden><nav><a href="?">خانه</a><a href="?section=0">دانشنامه</a><a href="?section=1">غزلیات</a><a href="?about">درباره</a><a href="?version">نسخه</a></nav>
 <article id="library" hidden><h2>فهرست</h2><input type="search" id="query" placeholder="شمارهٔ غزل، واژه یا عبارت…" aria-label="شمارهٔ غزل یا عبارت در بخش انتخابی"><div id="filters"></div><p id="count" role="status">در حال دریافت فهرست…</p><ul id="results"></ul><button id="more" hidden>نمایش بیشتر</button></article>
 <article id="entry" hidden><a id="category"></a><h2 id="heading"></h2><div id="bodyText"></div></article></section></main><aside role="tooltip" id="tip" hidden></aside>
@@ -391,7 +390,7 @@ function info(version){
  const title=version?'نسخهٔ ۲٫۱':'دربارهٔ این مجموعه';view('entry',title);$('heading').textContent=title;
  renderBody(version?`## تازه‌های این نسخه
 - نام تازهٔ «گنجنامه حافظ» و نوار ساده‌تر
-- بازخورد طلایی هنگام انتخاب و نشان طلایی زیر واژه‌های معنی‌دار
+- بازخورد طلایی هنگام انتخاب
 - تشخیص صورت‌های پسونددار واژه‌ها، مانند «تفقدی» در غزل چهارم
 ## نسخهٔ ۲٫۰
 - انتخاب غزل از روی شماره و مصراع نخست، در کنار فال تصادفی
@@ -435,7 +434,18 @@ function renderBody(body,box,dir){
 function showNotes(open){$('notes').hidden=!open;$('toggle').setAttribute('aria-expanded',String(open))}
 $('toggle').onclick=()=>{showNotes($('notes').hidden);if(!$('notes').hidden)$('toggle').scrollIntoView({block:'center'})};
 function shareUrl(){const url=new URL(location.href);url.searchParams.set('ghazal',parseInt(last,10));return url.href}
-function setGhazalUrl(){const url=new URL(location.href);url.searchParams.set('ghazal',parseInt(last,10));history.replaceState(null,'',url)}
+function setGhazalUrl(fortune){
+ const url=new URL(location.href);url.searchParams.set('ghazal',parseInt(last,10));
+ history.replaceState({fortune},'',url);
+ $('again').hidden=!fortune;
+ $('back').hidden=fortune;
+ $('back').textContent=hasPreviousPage()?'بازگشت':'غزلیات';
+}
+function hasPreviousPage(){
+ if(!document.referrer||history.length<2)return false;
+ const from=new URL(document.referrer);
+ return from.origin===location.origin&&from.pathname===location.pathname&&!!from.search
+}
 async function share(){
  if(!last)return;
  const url=shareUrl(),button=$('share'),original=button.textContent;
@@ -648,7 +658,7 @@ async function draw(preferred){
   }
   p.style.animationDelay=Math.min(i*45,500)+'ms';frag.append(p)
  }
- dismiss();last=name;$('verses').replaceChildren(frag);validateLinks($('reading'));$('title').textContent='غزل شمارهٔ '+parseInt(name).toLocaleString('fa-IR');setGhazalUrl();document.title=$('title').textContent+' | گنجنامه حافظ';$('home').hidden=true;$('reading').hidden=false;fitVerses();document.fonts.ready.then(fitVerses);scrollTo(0,0);$('title').focus({preventScroll:true});
+ dismiss();last=name;$('verses').replaceChildren(frag);validateLinks($('reading'));$('title').textContent='غزل شمارهٔ '+parseInt(name).toLocaleString('fa-IR');setGhazalUrl(!preferred||history.state?.fortune===true);document.title=$('title').textContent+' | گنجنامه حافظ';$('home').hidden=true;$('reading').hidden=false;fitVerses();document.fonts.ready.then(fitVerses);scrollTo(0,0);$('title').focus({preventScroll:true});
  }catch(e){askFolder()}
  finally{buttons.forEach(b=>b.disabled=false)}
 }
@@ -656,7 +666,7 @@ $('files').onchange=e=>{selected=new Map([...e.target.files].filter(f=>valid(f.n
 const drawButton=$('draw');
 drawButton.addEventListener('pointerdown',e=>{if(e.isPrimary && e.button===0) drawButton.classList.add('pressed')});
 for(const type of ['pointerup','pointercancel','pointerleave','lostpointercapture']) drawButton.addEventListener(type,()=>drawButton.classList.remove('pressed'));
-$('draw').onclick=$('again').onclick=()=>draw();$('share').onclick=share;$('back').onclick=()=>{if(document.referrer.startsWith(location.origin+location.pathname+'?'))history.back();else location.href='?'};
+$('draw').onclick=$('again').onclick=()=>draw();$('share').onclick=share;$('back').onclick=()=>{if(hasPreviousPage())history.back();else location.href='?section=1'};
 async function openPage(){
  try{
   if(params.has('section'))await library();
