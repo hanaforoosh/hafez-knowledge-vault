@@ -410,9 +410,12 @@ async function entry(path){
  const md=await read(dir+'/'+encodeURIComponent(file));renderBody(md.replace(/^---[\s\S]*?\n---\s*/,'').replace(/^# .+$/m,''),$('bodyText'),dir);validateLinks($('bodyText'))
 }
 async function info(version){
- const number=version?await indexData('version'):'';
+ const releases=version?await indexData('releases'):[];
+ const number=version?releases[0][0]:'';
+ const historyText=releases.map(([v,notes],i)=>[i?'## نسخهٔ '+v:'## تغییرات این نسخه',...notes.map(s=>'- '+s)].join('\n')).join('\n');
  const title=version?'نسخهٔ '+number:'دربارهٔ این مجموعه';view('entry',title);$('heading').textContent=title;
- renderBody(version?`## نسخهٔ 2.2.0
+ renderBody(version?`${historyText}
+## نسخهٔ 2.2.0
 - گراف ارتباطات با فیلتر، بزرگ‌نمایی و دسترسی مستقیم به غزل و مدخل
 - شمارهٔ سه‌بخشی نسخه؛ از راست به چپ: اصلاح جزئی، انتشار شبانه یا قابلیت تازه، تغییر اساسی یا آغاز دور تازهٔ خواندن دیوان
 ## نسخهٔ 2.1.0
