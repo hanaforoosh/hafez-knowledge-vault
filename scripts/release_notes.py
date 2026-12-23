@@ -41,14 +41,16 @@ def build():
     for row in git('log','--first-parent','--format=%H %s','--','VERSION').splitlines():
         rev,message=row.split(' ',1)
         version=git('show',rev+':VERSION')
-        if version=='2.2.0':
-            break
+        stamp=git('show','-s','--format=%cI',rev)
         notes=manual.get(version,[])
         if message.startswith('Hafez daily archive '):
             notes=summary(rev+'^',rev)
         if not notes or not all(isinstance(s,str) and s.strip() for s in notes):
             raise ValueError('Missing release notes: '+version)
-        history.append([version,notes])
+        history.append([version,notes,stamp])
+    # The first three releases predate VERSION; use the original Pages commits.
+    for version,rev in [('2.1.0','d4defb1'),('2.0.0','d20f9bb'),('1.0.0','b187167')]:
+        history.append([version,manual[version],git('show','-s','--format=%cI',rev)])
     if not history or history[0][0]!=Path('VERSION').read_text().strip():
         raise ValueError('Missing current version')
     return history

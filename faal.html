@@ -141,6 +141,9 @@ nav{gap:clamp(4px,2.3vw,24px)}nav a{padding:5px clamp(4px,1vw,10px);border-radiu
 #title:focus{outline:none;box-shadow:none}
 :is(a,button,[data-gloss]):is(:active,.goldPress){background:linear-gradient(145deg,#fff0b8,#e5b55f 73%,#bc8438)!important;color:#073439!important;border-radius:14px;transition:none;box-shadow:0 0 10px #ecbf6855}
 #verses :is(a,em):is(:active,.goldPress){background:#f1ca78aa!important;border-radius:6px}
+#entry time{display:block;text-align:center;color:#79532d;font-size:16px}
+#older summary{cursor:pointer;width:fit-content;margin:1em auto;padding:4px 22px;border-radius:24px;background:#103d43;color:#ffedc8;border:1px solid #c79d62;font-size:16px}
+#older h3{text-align:center;border-top:1px solid #d9be89;padding-top:1em;margin-bottom:0}
 </style>
 <style>
 nav,.browse,#library,#entry,#tip,footer{font-family:Vazirmatn,Tahoma,sans-serif}
@@ -410,27 +413,28 @@ async function entry(path){
  const md=await read(dir+'/'+encodeURIComponent(file));renderBody(md.replace(/^---[\s\S]*?\n---\s*/,'').replace(/^# .+$/m,''),$('bodyText'),dir);validateLinks($('bodyText'))
 }
 async function info(version){
- const releases=version?await indexData('releases'):[];
- const number=version?releases[0][0]:'';
- const historyText=releases.map(([v,notes],i)=>[i?'## نسخهٔ '+v:'## تغییرات این نسخه',...notes.map(s=>'- '+s)].join('\n')).join('\n');
- const title=version?'نسخهٔ '+number:'دربارهٔ این مجموعه';view('entry',title);$('heading').textContent=title;
- renderBody(version?`${historyText}
-## نسخهٔ 2.2.0
-- گراف ارتباطات با فیلتر، بزرگ‌نمایی و دسترسی مستقیم به غزل و مدخل
-- شمارهٔ سه‌بخشی نسخه؛ از راست به چپ: اصلاح جزئی، انتشار شبانه یا قابلیت تازه، تغییر اساسی یا آغاز دور تازهٔ خواندن دیوان
-## نسخهٔ 2.1.0
-- نام تازهٔ «گنجنامه حافظ» و نوار ساده‌تر
-- بازخورد طلایی هنگام انتخاب
-- تشخیص صورت‌های پسونددار واژه‌ها، مانند «تفقدی» در غزل چهارم
-## نسخهٔ 2.0.0
-- انتخاب غزل از روی شماره و مصراع نخست، در کنار فال تصادفی
-- فهرست شخصیت‌ها، مضامین، نمادها، واژه‌نامه و سبک‌شناسی
-- یافتن واژه‌ها در نام و متن مدخل‌ها، در یک بخش یا کل مجموعه
-- نمایش معنی در خود شعر با نگه‌داشتن انگشت یا مکث نشانگر
-- رفت‌وبرگشت میان شعر، شرح و مدخل‌های مرتبط
-- صفحهٔ معرفی مجموعه و تاریخچهٔ تغییرات
-## نسخهٔ 1.0.0
-فال، خواندن شعر به خط نستعلیق، شرح، اشتراک و دریافت تصویر یا PDF.`:`این مجموعه را برای خواندن غزلیاتی حافظ و دنبال کردن پیوند میان آن‌ها ساخته‌ایم. می‌توانید فال بگیرید یا از فهرست، غزلی را با شماره و مصراع نخستش پیدا کنید. فال از میان غزلیاتی ثبت‌شده انتخاب می‌شود. مجموعه هنوز در حال تکمیل است.
+ if(version){
+  const [latest,...older]=await indexData('releases');
+  const title='نسخهٔ '+latest[0];view('entry',title);$('heading').textContent=title;
+  const calendar=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{timeZone:'Asia/Tehran',year:'numeric',month:'long',day:'numeric'});
+  function release([number,notes,stamp],current=false){
+   const block=make('section','');
+   if(!current)block.append(make('h3','نسخهٔ '+number));
+   const date=make('time','تاریخ انتشار: '+calendar.format(new Date(stamp)));date.dateTime=stamp;
+   const list=make('ul','');for(const note of notes)list.append(make('li',note));
+   block.append(date,list);return block
+  }
+  const box=$('bodyText');box.replaceChildren(release(latest,true));
+  if(older.length){
+   const archive=make('details','');archive.id='older';
+   archive.append(make('summary','قدیمی‌تر'));
+   archive.ontoggle=()=>{if(archive.open&&archive.childElementCount===1)for(const row of older)archive.append(release(row))};
+   box.append(archive)
+  }
+  return
+ }
+ const title='دربارهٔ این مجموعه';view('entry',title);$('heading').textContent=title;
+ renderBody(`این مجموعه را برای خواندن غزلیاتی حافظ و دنبال کردن پیوند میان آن‌ها ساخته‌ایم. می‌توانید فال بگیرید یا از فهرست، غزلی را با شماره و مصراع نخستش پیدا کنید. فال از میان غزلیاتی ثبت‌شده انتخاب می‌شود. مجموعه هنوز در حال تکمیل است.
 ## از شعر تا شرح
 متن غزلیات را از گنجور گرفته‌ایم و نشانی هر غزل را در پایان شرح آورده‌ایم. در شرح، معنی کلی، حرکت شعر، موسیقی، واژه‌ها و خوانش‌های انسانی و عرفانی را بررسی کرده‌ایم. این خوانش‌ها با کمک هوش مصنوعی تهیه شده‌اند و تفسیرهایی پیشنهادی‌اند، نه تنها معنای ممکن شعر.
 ## از یک واژه تا غزلیاتی دیگر
