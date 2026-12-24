@@ -360,13 +360,17 @@ for(const event of ['pointerup','pointercancel','blur','pagehide','scroll'])addE
 const term=e=>e.target.closest('[data-gloss]');
 verses.onpointerover=e=>{const el=term(e);if(!pinned&&el&&e.pointerType==='mouse'){dismiss();timer=setTimeout(()=>explain(el),300)}};
 verses.onpointerout=e=>{if(!pinned&&e.pointerType==='mouse')dismiss()};
-document.addEventListener('pointerdown',e=>{dismiss();const el=term(e);if(!el||e.pointerType==='mouse')return;
+document.addEventListener('pointerdown',e=>{const el=term(e);if(el&&el===pinned)return;
+ dismiss();if(!el||e.pointerType==='mouse')return;
  origin=e;timer=setTimeout(()=>explain(el),450)
 });
 verses.onpointermove=e=>{if(origin&&Math.hypot(e.clientX-origin.clientX,e.clientY-origin.clientY)>10)dismiss()};
 document.addEventListener('pointerup',()=>{clearTimeout(timer);origin=null});
 verses.onpointercancel=dismiss;verses.oncontextmenu=e=>{if(term(e))e.preventDefault()};
-verses.onclick=e=>{const el=term(e);if(!el)return;e.preventDefault();dismiss();pinned=true;explain(el)};
+verses.onclick=e=>{const el=term(e);if(!el)return;e.preventDefault();
+ const closing=pinned===el;dismiss();if(closing)return;
+ pinned=el;explain(el)
+};
 verses.onkeydown=e=>{const el=term(e);if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();el.click()}};
 verses.onfocusin=e=>{if(term(e)&&e.target.matches(':focus-visible'))explain(term(e))};verses.onfocusout=dismiss;
 addEventListener('scroll',dismiss);addEventListener('keydown',e=>{if(e.key==='Escape')dismiss()});
