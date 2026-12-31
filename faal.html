@@ -161,7 +161,7 @@ nav a,footer a{color:var(--gold);text-decoration:none;padding:5px 0}nav a:hover,
 #entry{font-size:18px;line-height:2.1}#entry a,#notes a{color:#11625e;text-underline-offset:4px;text-decoration-color:#bd965c}#entry h3,#entry h4{color:#85562e}#entry ul{padding-inline-start:1.2em}#entry li{margin:.6em 0}
 #verses a,#verses em{color:inherit;font:inherit;text-decoration:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;cursor:help}#verses a{cursor:pointer}#verses :is(a,em):is(:hover,:focus-visible){background:#be904324;border-radius:5px}
 #tip{position:fixed;z-index:5;max-width:min(340px,92vw);padding:10px 16px;border:1px solid #c29c58;border-radius:14px;background:#0a3539;color:#fff6e0;box-shadow:0 6px 28px #04182040;text-align:right;pointer-events:none;line-height:1.9}
-#tip b{color:#f7d18f}footer{z-index:2;align-items:center}footer a{padding:6px}#more{color:#fff4d9;margin:15px auto;display:block}
+[data-gloss]{touch-action:manipulation}#notes [data-gloss]{cursor:pointer;text-decoration:underline}#tip b{color:#f7d18f}footer{z-index:2;align-items:center}footer a{padding:6px}#more{color:#fff4d9;margin:15px auto;display:block}
 @media(max-height:680px){#home{--center:44%;min-height:570px}#home h1{font-size:32px;bottom:calc(56% + 86px)}#hint{font-size:18px}nav{padding:3px 0}}
 @media(max-width:540px){footer a,footer button{font-size:13px;padding:6px 1.6vw}#results a{font-size:16px}#entry{font-size:17px}#filters a{padding:3px 9px}}
 </style>
@@ -293,6 +293,16 @@ function glossary(md){
  for(const line of md.split(/\r?\n/)){
   if(line.startsWith('## '))section=line.slice(3);
   if(!/^واژه|^شخصیت|^نماد/.test(section))continue;
+  // New notes group multiple definitions on one line, sometimes numbered.
+  if(/^- /.test(line)&&!line.includes(' — ')){
+   const plain=partsOf(line.slice(2),dirs[1]).map(x=>x.label).join('').replaceAll('**','');
+   for(const pair of plain.replace(/^[۰-۹0-9]+[.)]\s*/,'').split('؛')){
+    const at=pair.indexOf(':');if(at<1)continue;
+    const label=pair.slice(0,at).trim().replace(/[«»]/g,'').replace(/ (?:در (?:دهخدا|عمید|معین)|با ضمه)$/,''),gloss=pair.slice(at+1).trim();
+    if(label&&gloss)items.push({label,word:compact(label),gloss,lex:true})
+   }
+   continue
+  }
   const m=/^- (.+?)\s+—\s+(.+)/.exec(line)||/^\*\*(.+?)\*\*\s+—\s+(.+)/.exec(line);if(!m)continue;
   const gloss=partsOf(m[2],dirs[1]).map(x=>x.label).join('').replaceAll('**','');
   const keys=partsOf(m[1],dirs[1]).filter(x=>x.path);
@@ -332,22 +342,51 @@ function decorate(line,raw,items,signature){
  if(sig&&!ranges.some(r=>r.start<=sig.index&&r.end>sig.index))add(sig.index,sig.index+sig[0].length,{path:dirs[2]+'/حافظ.md'});
  line.replaceChildren();pos=0;
  for(const r of ranges.sort((a,b)=>a.start-b.start)){
-  line.append(text.slice(pos,r.start));const label=text.slice(r.start,r.end),link=r.path&&!r.gloss,el=make(link?'a':'em',label);
-  if(link)el.href=route(r.path);else {el.tabIndex=0;el.setAttribute('role','button')}
+  line.append(text.slice(pos,r.start));const label=text.slice(r.start,r.end),el=make('em',label);
+  bindGloss(el,r.gloss,r.path)
   if(sig&&sig.index>=r.start&&sig.index<r.end){
    const mark=make('strong',sig[0]);mark.className='signature';mark.style.fontWeight='inherit';mark.dataset.before=text.slice(0,sig.index);
    el.replaceChildren(text.slice(r.start,sig.index),mark,text.slice(sig.index+sig[0].length,r.end))
   }
-  if(r.gloss){el.dataset.gloss=r.gloss;el.setAttribute('aria-description',r.gloss)}
   line.append(el);pos=r.end
  }
  line.append(text.slice(pos))
 }
-const tip=$('tip'),verses=$('verses');let timer,origin,pinned;
-function dismiss(){clearTimeout(timer);tip.hidden=true;origin=null;pinned=false}
+const tip=$('tip'),verses=$('verses'),reader=$('reading');let timer,origin,pinned,shown;
+function bindGloss(el,gloss,path){
+ el.tabIndex=0;el.setAttribute('role','button');el.dataset.gloss=gloss||'';
+ if(gloss)el.setAttribute('aria-description',gloss);else if(path)el.dataset.note=path
+}
+function noteGlosses(items){
+ for(const a of $('notes').querySelectorAll('a[href]')){
+  const path=new URL(a.href).searchParams.get('entry');
+  if(!path||!dirs.slice(2,6).includes(path.split('/')[0]))continue;
+  const word=compact(a.textContent),item=items.find(x=>x.word===word)||items.find(x=>x.path===path);
+  a.removeAttribute('href');bindGloss(a,item?.gloss,path)
+ }
+}
+async function loadGloss(el){
+ if(el.dataset.loading)return;
+ el.dataset.loading='1';
+ try{
+  const path=el.dataset.note,md=await read(path.split('/').map(encodeURIComponent).join('/'));
+  const line=md.replace(/^---[\s\S]*?\n---\s*/,'').split(/\r?\n/).find(s=>s.trim()&&!/^\s*(#|[-*] |<)/.test(s));
+  if(!line)throw Error();
+  const text=partsOf(line,path.split('/')[0]).map(x=>x.label).join('').replaceAll('**','');
+  el.dataset.gloss=text.length>190?text.slice(0,187)+'…':text;el.setAttribute('aria-description',el.dataset.gloss)
+ }catch{el.dataset.gloss='معنی در دسترس نیست.'}
+ finally{delete el.dataset.loading;if(shown===el)explain(el)}
+}
+function dismiss(){clearTimeout(timer);tip.hidden=true;shown=null;origin=null;pinned=false}
 function explain(el){
- tip.replaceChildren(make('b',el.textContent+' — '),el.dataset.gloss);tip.hidden=false;
- const rect=el.getBoundingClientRect();tip.style.left=Math.max(8,Math.min(innerWidth-tip.offsetWidth-8,rect.left+(rect.width-tip.offsetWidth)/2))+'px';
+ shown=el;if(!el.dataset.gloss&&el.dataset.note)loadGloss(el);
+ tip.style.left='8px';tip.replaceChildren(make('b',el.textContent+' — '),el.dataset.gloss||'…');tip.hidden=false;
+ let rect=el.getBoundingClientRect();
+ if(pinned===el&&rect.top<tip.offsetHeight+16&&scrollY>0){
+  scrollBy({top:rect.top-tip.offsetHeight-18,behavior:'instant'});
+  adjustedY=scrollY;rect=el.getBoundingClientRect()
+ }
+ tip.style.left=Math.max(8,Math.min(innerWidth-tip.offsetWidth-8,rect.left+(rect.width-tip.offsetWidth)/2))+'px';
  tip.style.top=Math.max(6,rect.top>tip.offsetHeight+12?rect.top-tip.offsetHeight-9:Math.min(innerHeight-tip.offsetHeight-8,rect.bottom+8))+'px'
 }
 let pressed;
@@ -358,22 +397,23 @@ document.addEventListener('pointerdown',e=>{
 });
 for(const event of ['pointerup','pointercancel','blur','pagehide','scroll'])addEventListener(event,releaseGold);
 const term=e=>e.target.closest('[data-gloss]');
-verses.onpointerover=e=>{const el=term(e);if(!pinned&&el&&e.pointerType==='mouse'){dismiss();timer=setTimeout(()=>explain(el),300)}};
-verses.onpointerout=e=>{if(!pinned&&e.pointerType==='mouse')dismiss()};
+reader.onpointerover=e=>{const el=term(e);if(!pinned&&el&&e.pointerType==='mouse'){dismiss();timer=setTimeout(()=>explain(el),300)}};
+reader.onpointerout=e=>{if(!pinned&&e.pointerType==='mouse')dismiss()};
 document.addEventListener('pointerdown',e=>{const el=term(e);if(el&&el===pinned)return;
  dismiss();if(!el||e.pointerType==='mouse')return;
  origin=e;timer=setTimeout(()=>explain(el),450)
 });
-verses.onpointermove=e=>{if(origin&&Math.hypot(e.clientX-origin.clientX,e.clientY-origin.clientY)>10)dismiss()};
+reader.onpointermove=e=>{if(origin&&Math.hypot(e.clientX-origin.clientX,e.clientY-origin.clientY)>10)dismiss()};
 document.addEventListener('pointerup',()=>{clearTimeout(timer);origin=null});
-verses.onpointercancel=dismiss;verses.oncontextmenu=e=>{if(term(e))e.preventDefault()};
-verses.onclick=e=>{const el=term(e);if(!el)return;e.preventDefault();
+reader.onpointercancel=dismiss;reader.oncontextmenu=e=>{if(term(e))e.preventDefault()};
+reader.onclick=e=>{const el=term(e);if(!el)return;e.preventDefault();
  const closing=pinned===el;dismiss();if(closing)return;
  pinned=el;explain(el)
 };
-verses.onkeydown=e=>{const el=term(e);if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();el.click()}};
-verses.onfocusin=e=>{if(term(e)&&e.target.matches(':focus-visible'))explain(term(e))};verses.onfocusout=dismiss;
-addEventListener('scroll',dismiss);addEventListener('keydown',e=>{if(e.key==='Escape')dismiss()});
+reader.onkeydown=e=>{const el=term(e);if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();el.click()}};
+reader.onfocusin=e=>{if(term(e)&&e.target.matches(':focus-visible'))explain(term(e))};reader.onfocusout=dismiss;
+let adjustedY;
+addEventListener('scroll',()=>{if(scrollY!==adjustedY)dismiss();adjustedY=undefined});addEventListener('keydown',e=>{if(e.key==='Escape')dismiss()});
 function view(id,title){$('home').hidden=true;$('pages').hidden=false;$(id).hidden=false;document.title=title+' | گنجنامه حافظ'}
 async function indexData(name){return JSON.parse(await read(name+'.json'))}
 async function library(){
@@ -697,7 +737,7 @@ async function draw(preferred){
   }
   p.style.animationDelay=Math.min(i*45,500)+'ms';frag.append(p)
  }
- dismiss();last=name;$('verses').replaceChildren(frag);validateLinks($('reading'));$('title').textContent='غزل شمارهٔ '+parseInt(name).toLocaleString('fa-IR');setGhazalUrl(!preferred||history.state?.fortune===true);document.title=$('title').textContent+' | گنجنامه حافظ';$('home').hidden=true;$('reading').hidden=false;fitVerses();document.fonts.ready.then(fitVerses);scrollTo(0,0);$('title').focus({preventScroll:true});
+ noteGlosses(items);dismiss();last=name;$('verses').replaceChildren(frag);validateLinks($('reading'));$('title').textContent='غزل شمارهٔ '+parseInt(name).toLocaleString('fa-IR');setGhazalUrl(!preferred||history.state?.fortune===true);document.title=$('title').textContent+' | گنجنامه حافظ';$('home').hidden=true;$('reading').hidden=false;fitVerses();document.fonts.ready.then(fitVerses);scrollTo(0,0);$('title').focus({preventScroll:true});
  }catch(e){askFolder()}
  finally{buttons.forEach(b=>b.disabled=false)}
 }
